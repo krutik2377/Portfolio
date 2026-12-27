@@ -1,7 +1,7 @@
 {
   "source": "authenticated",
-  "includesPrivate": false,
-  "fetchedAt": "2026-12-20T11:39:47.885Z",
+  "includesPrivate": true,
+  "fetchedAt": "2026-12-27T12:41:15.364Z",
   "contributionsByYear": {
     "2020": [
       {
@@ -11229,7 +11229,7 @@
       {
         "date": "2026-02-20",
         "count": 6,
-        "level": 3
+        "level": 2
       },
       {
         "date": "2026-02-21",
@@ -11604,12 +11604,12 @@
       {
         "date": "2026-05-06",
         "count": 9,
-        "level": 4
+        "level": 3
       },
       {
         "date": "2026-05-07",
         "count": 6,
-        "level": 3
+        "level": 2
       },
       {
         "date": "2026-05-08",
@@ -12234,7 +12234,7 @@
       {
         "date": "2026-09-09",
         "count": 7,
-        "level": 4
+        "level": 2
       },
       {
         "date": "2026-09-10",
@@ -12529,7 +12529,7 @@
       {
         "date": "2026-11-07",
         "count": 4,
-        "level": 2
+        "level": 1
       },
       {
         "date": "2026-11-08",
@@ -12743,8 +12743,8 @@
       },
       {
         "date": "2026-12-20",
-        "count": 0,
-        "level": 0
+        "count": 1,
+        "level": 1
       },
       {
         "date": "2026-12-21",
@@ -12758,23 +12758,23 @@
       },
       {
         "date": "2026-12-23",
-        "count": 0,
-        "level": 0
+        "count": 2,
+        "level": 1
       },
       {
         "date": "2026-12-24",
-        "count": 0,
-        "level": 0
+        "count": 17,
+        "level": 4
       },
       {
         "date": "2026-12-25",
-        "count": 0,
-        "level": 0
+        "count": 10,
+        "level": 3
       },
       {
         "date": "2026-12-26",
-        "count": 0,
-        "level": 0
+        "count": 3,
+        "level": 1
       },
       {
         "date": "2026-12-27",
@@ -12803,41 +12803,6 @@
       }
     ],
     "last": [
-      {
-        "date": "2025-12-21",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-22",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-23",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-24",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-25",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-26",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-27",
-        "count": 0,
-        "level": 0
-      },
       {
         "date": "2025-12-28",
         "count": 0,
@@ -13111,7 +13076,7 @@
       {
         "date": "2026-02-20",
         "count": 6,
-        "level": 3
+        "level": 2
       },
       {
         "date": "2026-02-21",
@@ -13486,12 +13451,12 @@
       {
         "date": "2026-05-06",
         "count": 9,
-        "level": 4
+        "level": 3
       },
       {
         "date": "2026-05-07",
         "count": 6,
-        "level": 3
+        "level": 2
       },
       {
         "date": "2026-05-08",
@@ -14116,7 +14081,7 @@
       {
         "date": "2026-09-09",
         "count": 7,
-        "level": 4
+        "level": 2
       },
       {
         "date": "2026-09-10",
@@ -14411,7 +14376,7 @@
       {
         "date": "2026-11-07",
         "count": 4,
-        "level": 2
+        "level": 1
       },
       {
         "date": "2026-11-08",
@@ -14625,6 +14590,41 @@
       },
       {
         "date": "2026-12-20",
+        "count": 1,
+        "level": 1
+      },
+      {
+        "date": "2026-12-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-23",
+        "count": 2,
+        "level": 1
+      },
+      {
+        "date": "2026-12-24",
+        "count": 17,
+        "level": 4
+      },
+      {
+        "date": "2026-12-25",
+        "count": 10,
+        "level": 3
+      },
+      {
+        "date": "2026-12-26",
+        "count": 3,
+        "level": 1
+      },
+      {
+        "date": "2026-12-27",
         "count": 0,
         "level": 0
       }
@@ -14637,8 +14637,8 @@
     "2023": 102,
     "2024": 109,
     "2025": 307,
-    "2026": 49,
-    "last": 49
+    "2026": 82,
+    "last": 82
   },
   "availableYears": [
     "last",
@@ -14653,18 +14653,18 @@
   "activityBreakdown": [
     {
       "label": "Commits",
-      "value": 44,
-      "pct": 98
+      "value": 61,
+      "pct": 79
     },
     {
       "label": "Pull requests",
-      "value": 0,
-      "pct": 0
+      "value": 15,
+      "pct": 19
     },
     {
       "label": "Issues",
       "value": 1,
-      "pct": 2
+      "pct": 1
     },
     {
       "label": "Code review",
