@@ -42,3 +42,5 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./build
+          # Writes the CNAME file on every deploy, so the custom domain is kept.
+          cname: krutikgevariya.com

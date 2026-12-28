@@ -1,6 +1,6 @@
 # Krutik Gevariya's portfolio
 
-Live at https://krutik2377.github.io/Portfolio/
+Live at https://krutikgevariya.com/
 
 React and styled-components, built with Create React App and deployed to GitHub Pages on every push to `main`.
 
