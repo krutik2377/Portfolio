@@ -1,48 +1,41 @@
 import React from 'react';
 import styled from 'styled-components';
 import { education } from '../../data/constants';
-import EducationCard from '../Cards/EducationCard';
-import SectionHeader from '../shared/SectionHeader';
-import ScrollReveal from '../shared/ScrollReveal';
-import { sectionDescriptions } from '../../styles/tokens';
+import { Meta, Rows, Section } from '../shared/ui';
 
-const Container = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 80px 20px;
-`;
-
-const Grid = styled.div`
-  width: 100%;
-  max-width: 1100px;
+const Row = styled.article`
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  margin-top: 16px;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 8px 32px;
 
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  h3 {
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 500;
+    color: ${({ theme }) => theme.text_primary};
   }
 `;
 
-const Education = () => {
-  return (
-    <Container id="education">
-      <SectionHeader
-        title="My"
-        highlight="Education"
-        description={sectionDescriptions.education}
-      />
-      <Grid>
-        {education.map((item) => (
-          <ScrollReveal key={item.id}>
-            <EducationCard education={item} />
-          </ScrollReveal>
-        ))}
-      </Grid>
-    </Container>
-  );
-};
+const Education = () => (
+  <Section id="education" title="Education">
+    <Rows>
+      {education.map((item) => (
+        <li key={item.id}>
+          <Row>
+            <Meta>{item.date}</Meta>
+            <div>
+              <h3>{item.degree}</h3>
+              <Meta>{item.school}</Meta>
+            </div>
+          </Row>
+        </li>
+      ))}
+    </Rows>
+  </Section>
+);
 
 export default Education;

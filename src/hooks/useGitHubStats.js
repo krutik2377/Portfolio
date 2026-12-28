@@ -236,16 +236,17 @@ export const useGitHubStats = () => {
           }
         }
 
-        const userRes = await fetch(`https://api.github.com/users/${USERNAME}`);
-        if (!userRes.ok) throw new Error('Could not load GitHub profile');
-        const user = await userRes.json();
+        // The saved stats still show if GitHub's hourly limit blocks the live calls.
+        const userRes = await fetch(`https://api.github.com/users/${USERNAME}`).catch(() => null);
+        if (!userRes?.ok && !authStatsFirst) throw new Error('Could not load GitHub profile');
+        const user = userRes?.ok ? await userRes.json() : {};
 
         const accountYear = new Date(user.created_at).getFullYear();
 
         const [authStats, eventsRes, repos] = await Promise.all([
           Promise.resolve(authStatsFirst),
-          fetch(`https://api.github.com/users/${USERNAME}/events/public?per_page=100`),
-          fetchAllRepos(),
+          fetch(`https://api.github.com/users/${USERNAME}/events/public?per_page=100`).catch(() => ({ ok: false })),
+          fetchAllRepos().catch(() => []),
         ]);
 
         let contributionsByYear;

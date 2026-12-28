@@ -1,98 +1,38 @@
-import React, { useState, useMemo } from 'react';
-import {
-  Container,
-  Wrapper,
-  ToggleButtonGroup,
-  ToggleButton,
-  CardContainer,
-  BentoGrid,
-  FeaturedSection,
-  FeaturedLabel,
-} from './ProjectsStyle';
+import React, { useState } from 'react';
 import ProjectCard from '../Cards/ProjectCards';
 import { projects } from '../../data/constants';
-import SectionHeader from '../shared/SectionHeader';
-import ScrollReveal from '../shared/ScrollReveal';
 import { sectionDescriptions } from '../../styles/tokens';
+import { Rows, Section, Tab, Tabs } from '../shared/ui';
+
+const isAI = (project) => project.category === 'Artificial Intelligence';
 
 const FILTERS = [
-  { key: 'featured', label: 'Featured' },
-  { key: 'ai', label: 'AI & ML' },
-  { key: 'full-stack', label: 'Full-Stack' },
-  { key: 'archive', label: 'Archive' },
+  { label: 'Featured', match: (p) => p.featured },
+  { label: 'AI and ML', match: isAI },
+  { label: 'Systems and web', match: (p) => !p.archive && !isAI(p) },
+  { label: 'Archive', match: (p) => p.archive },
 ];
 
-const getCategory = (project) => {
-  if (project.archive) return 'archive';
-  if (project.category === 'Artificial Intelligence' || project.featured) return 'ai';
-  return 'full-stack';
-};
-
-const Projects = ({ openModal, setOpenModal }) => {
-  const [toggle, setToggle] = useState('featured');
-
-  const filtered = useMemo(() => {
-    if (toggle === 'featured') return projects.filter((p) => p.featured);
-    return projects.filter((p) => getCategory(p) === toggle);
-  }, [toggle]);
-
-  const featuredProjects = projects.filter((p) => p.featured);
+const Projects = ({ setOpenModal }) => {
+  const [active, setActive] = useState(0);
 
   return (
-    <Container id="projects">
-      <Wrapper>
-        <SectionHeader
-          title="Featured"
-          highlight="Projects"
-          description={sectionDescriptions.projects}
-        />
-
-        <ToggleButtonGroup>
-          {FILTERS.map(({ key, label }) => (
-            <ToggleButton
-              key={key}
-              type="button"
-              $active={toggle === key}
-              onClick={() => setToggle(key)}
-            >
-              {label}
-            </ToggleButton>
-          ))}
-        </ToggleButtonGroup>
-
-        {toggle === 'featured' && (
-          <FeaturedSection>
-            <FeaturedLabel>Flagship Work</FeaturedLabel>
-            <BentoGrid>
-              {featuredProjects.map((project, index) => (
-                <ScrollReveal key={project.id} contents>
-                  <ProjectCard
-                    project={project}
-                    setOpenModal={setOpenModal}
-                    featured
-                    large={index === 0}
-                  />
-                </ScrollReveal>
-              ))}
-            </BentoGrid>
-          </FeaturedSection>
-        )}
-
-        {toggle !== 'featured' && (
-          <CardContainer>
-            {filtered.map((project) => (
-              <ScrollReveal key={project.id} contents>
-                <ProjectCard project={project} setOpenModal={setOpenModal} />
-              </ScrollReveal>
-            ))}
-          </CardContainer>
-        )}
-
-        {filtered.length === 0 && toggle !== 'featured' && (
-          <p style={{ textAlign: 'center', opacity: 0.6 }}>No projects in this category.</p>
-        )}
-      </Wrapper>
-    </Container>
+    <Section id="projects" title="Projects" note={sectionDescriptions.projects}>
+      <Tabs>
+        {FILTERS.map(({ label }, i) => (
+          <Tab key={label} type="button" aria-pressed={i === active} onClick={() => setActive(i)}>
+            {label}
+          </Tab>
+        ))}
+      </Tabs>
+      <Rows>
+        {projects.filter(FILTERS[active].match).map((project) => (
+          <li key={project.id}>
+            <ProjectCard project={project} setOpenModal={setOpenModal} />
+          </li>
+        ))}
+      </Rows>
+    </Section>
   );
 };
 

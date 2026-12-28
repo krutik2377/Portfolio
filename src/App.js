@@ -4,7 +4,8 @@ import { darkTheme, lightTheme } from './utils/Themes.js';
 import Navbar from "./components/Navbar";
 import './App.css';
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import HeroSection from "./components/HeroSection";
+import PipelineHero from "./components/PipelineHero";
+import Results from "./components/Results";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
@@ -13,68 +14,111 @@ import Experience from "./components/Experience";
 import Education from "./components/Education";
 import Publications from "./components/Publications";
 import ProjectDetails from "./components/ProjectDetails";
-import TechMarquee from "./components/shared/TechMarquee";
 import ErrorBoundary from "./components/shared/ErrorBoundary";
 import AIPlayground from "./components/AIPlayground";
 import GitHubActivity from "./components/GitHubActivity";
-import CaseStudyPage from "./components/CaseStudy";
 import styled from "styled-components";
 
 const Body = styled.div`
   background-color: ${({ theme }) => theme.bg};
-  width: 100%;
-  overflow-x: hidden;
   color: ${({ theme }) => theme.text_primary};
 `;
 
-const SectionWrap = styled.div`
-  width: 100%;
-  background: transparent;
+const SkipLink = styled.a`
+  position: absolute;
+  top: 8px;
+  left: -999px;
+  z-index: 200;
+  padding: 12px 20px;
+  background: ${({ theme }) => theme.text_primary};
+  color: ${({ theme }) => theme.bg};
+
+  &:focus {
+    left: 24px;
+  }
 `;
 
 function HomePage({ darkMode, setDarkMode, openModal, setOpenModal }) {
   return (
     <Body>
+      <SkipLink href="#content">Skip to content</SkipLink>
       <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
-      <HeroSection />
-      <SectionWrap>
-        <Publications />
-      </SectionWrap>
-      <TechMarquee />
-      <SectionWrap>
-        <AIPlayground />
-      </SectionWrap>
-      <SectionWrap>
+      <main id="content">
+        <PipelineHero />
+        <Results />
         <Experience />
-      </SectionWrap>
-      <Projects openModal={openModal} setOpenModal={setOpenModal} />
-      <SectionWrap>
-        <GitHubActivity />
-      </SectionWrap>
-      <SectionWrap>
+        <Projects setOpenModal={setOpenModal} />
+        <AIPlayground />
+        <Publications />
         <Skills />
-      </SectionWrap>
-      <Education />
-      <SectionWrap>
+        <Education />
+        <GitHubActivity />
         <Contact />
-      </SectionWrap>
+      </main>
       <Footer />
-      {openModal.state && (
-        <ProjectDetails openModal={openModal} setOpenModal={setOpenModal} />
-      )}
+      {openModal.state && <ProjectDetails openModal={openModal} setOpenModal={setOpenModal} />}
     </Body>
   );
 }
 
+const THEME_KEY = 'theme';
+const savedTheme = () => {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch {
+    return null;
+  }
+};
+
 function App() {
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(() => savedTheme() !== 'light');
   const [openModal, setOpenModal] = useState({ state: false, project: null });
   const theme = darkMode ? darkTheme : lightTheme;
+
+  // In-page links ("#experience") would otherwise be read by HashRouter as routes.
+  useEffect(() => {
+    const onClick = (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      const link = event.target.closest('a[href^="#"]');
+      const href = link?.getAttribute('href');
+      if (!href || href.startsWith('#/')) return;
+      event.preventDefault();
+      const go = () => {
+        const target = document.getElementById(href.slice(1));
+        if (!target) return;
+        target.scrollIntoView();
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      };
+      if (document.getElementById(href.slice(1))) go();
+      else {
+        window.location.hash = '#/';
+        setTimeout(go, 100);
+      }
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
 
   useEffect(() => {
     document.body.style.backgroundColor = theme.bg;
     document.documentElement.style.backgroundColor = theme.bg;
-  }, [theme.bg]);
+    const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ');
+    const root = document.documentElement.style;
+    root.setProperty('--accent', theme.accent);
+    root.setProperty('--accent-rgb', rgb(theme.accent));
+    root.setProperty('--line', `rgba(${rgb(theme.text_primary)}, 0.12)`);
+    root.setProperty('--line-strong', `rgba(${rgb(theme.text_primary)}, 0.28)`);
+    root.setProperty('--field', `rgba(${rgb(theme.text_primary)}, 0.48)`);
+    root.setProperty('--on-accent', theme.onAccent);
+    root.setProperty('--highlight', theme.highlight);
+    root.colorScheme = darkMode ? 'dark' : 'light';
+    try {
+      localStorage.setItem(THEME_KEY, darkMode ? 'dark' : 'light');
+    } catch {
+      // Private windows can refuse storage; the theme still works for this visit.
+    }
+  }, [theme, darkMode]);
 
   return (
     <ThemeProvider theme={theme}>
@@ -90,16 +134,6 @@ function App() {
                   openModal={openModal}
                   setOpenModal={setOpenModal}
                 />
-              }
-            />
-            <Route
-              path="/case-study/:slug"
-              element={
-                <Body>
-                  <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
-                  <CaseStudyPage />
-                  <Footer />
-                </Body>
               }
             />
             <Route path="*" element={<Navigate to="/" replace />} />

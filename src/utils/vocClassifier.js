@@ -17,6 +17,7 @@ const NEGATIVE = [
   'terrible', 'awful', 'hate', 'worst', 'angry', 'frustrated', 'broken', 'never', 'bad', 'poor',
   'disappointed', 'horrible', 'useless', 'unacceptable', 'ridiculous', 'furious', 'slow', 'failed',
   'problem', 'issue', 'complaint', 'unhappy', 'disaster', 'nightmare', 'still waiting', 'no response',
+  'failing', 'urgent', 'urgently', 'on hold',
 ];
 
 const ACTIONS = {
@@ -36,8 +37,11 @@ const ACTIONS = {
 
 const normalize = (text) => text.toLowerCase().replace(/[^\w\s']/g, ' ');
 
-const countMatches = (text, words) =>
-  words.reduce((count, word) => (text.includes(word) ? count + 1 : count), 0);
+const has = (text, word) => new RegExp(`\\b${word}(?:s|es|d|ed)?\\b`).test(text);
+const isNegated = (text, word) =>
+  new RegExp(`\\b(?:not|no|never|\\w+n't)\\s+(?:\\w+\\s+)?${word}\\b`).test(text);
+
+const countMatches = (text, words) => words.filter((word) => has(text, word)).length;
 
 export const classifyFeedback = (rawText) => {
   const text = normalize(rawText.trim());
@@ -45,8 +49,7 @@ export const classifyFeedback = (rawText) => {
   if (!text) {
     return {
       sentiment: 'neutral',
-      sentimentScore: 0,
-      confidence: 0,
+      matchCount: 0,
       themes: [],
       primaryTheme: null,
       suggestedAction: 'Paste customer feedback above to run the VoC classifier demo.',
@@ -54,21 +57,21 @@ export const classifyFeedback = (rawText) => {
     };
   }
 
-  const posScore = countMatches(text, POSITIVE);
-  const negScore = countMatches(text, NEGATIVE);
+  const negated = POSITIVE.filter((word) => has(text, word) && isNegated(text, word)).length;
+  const posScore = countMatches(text, POSITIVE) - negated;
+  const negScore = countMatches(text, NEGATIVE) + negated;
 
   let sentiment = 'neutral';
   if (posScore > negScore && posScore > 0) sentiment = 'positive';
   if (negScore > posScore && negScore > 0) sentiment = 'negative';
   if (negScore > 0 && posScore > 0 && Math.abs(posScore - negScore) <= 1) sentiment = 'neutral';
 
-  const sentimentScore = Math.min(100, Math.round(((posScore - negScore + 3) / 6) * 100));
 
   const themeScores = Object.entries(THEME_KEYWORDS)
     .map(([theme, keywords]) => ({
       theme,
       score: countMatches(text, keywords),
-      matched: keywords.filter((k) => text.includes(k)),
+      matched: keywords.filter((k) => has(text, k)),
     }))
     .filter((t) => t.score > 0)
     .sort((a, b) => b.score - a.score);
@@ -83,10 +86,7 @@ export const classifyFeedback = (rawText) => {
 
   const suggestedAction = ACTIONS[actionKey] || ACTIONS[`${sentiment}-default`] || ACTIONS['neutral-default'];
 
-  const confidence = Math.min(
-    98,
-    55 + themeScores.length * 8 + Math.max(posScore, negScore) * 6
-  );
+  const matchCount = posScore + negScore + themeScores.reduce((sum, t) => sum + t.score, 0);
 
   const highlights = themeScores
     .flatMap((t) => t.matched)
@@ -94,8 +94,7 @@ export const classifyFeedback = (rawText) => {
 
   return {
     sentiment,
-    sentimentScore,
-    confidence,
+    matchCount,
     themes: themes.length ? themes : ['General'],
     primaryTheme: primaryTheme || 'General',
     suggestedAction,

@@ -1,247 +1,140 @@
 import React, { useRef, useState } from 'react';
 import styled from 'styled-components';
 import emailjs from '@emailjs/browser';
-import { Snackbar, Alert } from '@mui/material';
 import { Bio } from '../../data/constants';
-import SectionHeader from '../shared/SectionHeader';
 import { sectionDescriptions } from '../../styles/tokens';
-import { GitHub, LinkedIn, Email, LocationOn, Phone } from '@mui/icons-material';
-
-const Container = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 80px 20px;
-`;
+import { Button, Section, TextLink } from '../shared/ui';
 
 const Layout = styled.div`
-  width: 100%;
-  max-width: 1000px;
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 32px;
-  margin-top: 16px;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 40px 64px;
 
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 
-const InfoPanel = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 28px;
-  border-radius: 20px;
-  border: 1px solid rgba(144, 238, 144, 0.2);
-  background: ${({ theme }) => theme.card};
+const Form = styled.form`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+
+  label {
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 20px;
+    color: ${({ theme }) => theme.text_secondary};
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--field);
+    border-radius: 8px;
+    background: transparent;
+    font: inherit;
+    font-size: 16px;
+    line-height: 20px;
+    color: ${({ theme }) => theme.text_primary};
+  }
+
+  textarea {
+    min-height: 144px;
+    resize: vertical;
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 `;
 
-const InfoTitle = styled.h3`
-  font-size: 22px;
-  font-weight: 700;
-  color: ${({ theme }) => theme.text_primary};
-  margin: 0;
-`;
-
-const InfoText = styled.p`
-  font-size: 15px;
-  line-height: 1.6;
-  color: ${({ theme }) => theme.text_secondary};
-  margin: 0;
-`;
-
-const InfoItem = styled.a`
-  display: flex;
-  align-items: center;
+const Details = styled.address`
+  display: grid;
+  align-content: start;
   gap: 12px;
-  color: ${({ theme }) => theme.text_primary};
-  text-decoration: none;
+  font-style: normal;
   font-size: 15px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.2s ease;
-
-  svg {
-    color: ${({ theme }) => theme.accent};
-  }
-
-  &:hover {
-    border-color: rgba(144, 238, 144, 0.4);
-    background: rgba(144, 238, 144, 0.06);
-  }
-`;
-
-const InfoStatic = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  line-height: 24px;
   color: ${({ theme }) => theme.text_secondary};
-  font-size: 15px;
-  padding: 12px 16px;
 
-  svg {
-    color: ${({ theme }) => theme.accent};
+  a {
+    justify-self: start;
+    overflow-wrap: anywhere;
   }
 `;
 
-const ContactForm = styled.form`
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 28px;
-  border-radius: 20px;
-  border: 1px solid rgba(144, 238, 144, 0.2);
-  background: ${({ theme }) => theme.card};
-`;
-
-const Field = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-`;
-
-const Label = styled.label`
-  font-size: 13px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.text_secondary};
-`;
-
-const Input = styled.input`
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  padding: 12px 16px;
+const Status = styled.p`
+  margin-top: 12px;
+  min-height: 24px;
   font-size: 15px;
+  line-height: 24px;
   color: ${({ theme }) => theme.text_primary};
-  transition: border-color 0.2s ease;
-
-  &:focus {
-    outline: none;
-    border-color: ${({ theme }) => theme.accent};
-  }
 `;
 
-const TextArea = styled.textarea`
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  padding: 12px 16px;
-  font-size: 15px;
-  color: ${({ theme }) => theme.text_primary};
-  resize: vertical;
-  min-height: 120px;
-  font-family: inherit;
-
-  &:focus {
-    outline: none;
-    border-color: ${({ theme }) => theme.accent};
-  }
-`;
-
-const SubmitButton = styled.button`
-  padding: 14px;
-  border: none;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-  color: #111;
-  background: linear-gradient(135deg, #98fb98, #32cd32);
-  transition: transform 0.2s ease, opacity 0.2s ease;
-
-  &:hover:not(:disabled) {
-    transform: translateY(-2px);
-  }
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-`;
+const MESSAGES = {
+  sent: 'Your message was sent',
+  failed: `The message didn't send. Email me at ${Bio.email} instead.`,
+};
 
 const Contact = () => {
-  const [open, setOpen] = useState(false);
-  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
   const form = useRef();
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSending(true);
+  const onSubmit = (event) => {
+    event.preventDefault();
+    setStatus('sending');
     emailjs
       .sendForm('service_ssvo6c4', 'template_nb2lobe', form.current, 'eyIQzIvDSlKAgSPrg')
       .then(() => {
-        setOpen(true);
         form.current.reset();
+        setStatus('sent');
       })
-      .catch((error) => console.log(error.text))
-      .finally(() => setSending(false));
+      .catch(() => setStatus('failed'));
   };
 
   return (
-    <Container id="contact">
-      <SectionHeader
-        title="Get In"
-        highlight="Touch"
-        description={sectionDescriptions.contact}
-      />
-
+    <Section id="contact" title="Contact" note={sectionDescriptions.contact}>
       <Layout>
-        <InfoPanel>
-          <InfoTitle>Let's connect</InfoTitle>
-          <InfoText>
-            Open to lead developer and AI engineering roles, consulting, and
-            collaboration on enterprise AI platforms.
-          </InfoText>
-          <InfoItem href={`mailto:${Bio.email}`}>
-            <Email /> {Bio.email}
-          </InfoItem>
-          {Bio.phone && (
-            <InfoItem href={`tel:${Bio.phone.replace(/[^\d+]/g, '')}`}>
-              <Phone /> {Bio.phone}
-            </InfoItem>
-          )}
-          <InfoItem href={Bio.linkedin} target="_blank" rel="noreferrer">
-            <LinkedIn /> LinkedIn Profile
-          </InfoItem>
-          <InfoItem href={Bio.github} target="_blank" rel="noreferrer">
-            <GitHub /> GitHub Profile
-          </InfoItem>
-          <InfoStatic>
-            <LocationOn /> Montreal, Canada (Remote)
-          </InfoStatic>
-        </InfoPanel>
-
-        <ContactForm ref={form} onSubmit={handleSubmit}>
-          <Field>
-            <Label htmlFor="from_name">Name</Label>
-            <Input id="from_name" name="from_name" placeholder="Your name" required />
-          </Field>
-          <Field>
-            <Label htmlFor="from_email">Email</Label>
-            <Input id="from_email" name="from_email" type="email" placeholder="you@email.com" required />
-          </Field>
-          <Field>
-            <Label htmlFor="subject">Subject</Label>
-            <Input id="subject" name="subject" placeholder="What's this about?" required />
-          </Field>
-          <Field>
-            <Label htmlFor="message">Message</Label>
-            <TextArea id="message" name="message" placeholder="Your message..." required />
-          </Field>
-          <SubmitButton type="submit" disabled={sending}>
-            {sending ? 'Sending...' : 'Send Message'}
-          </SubmitButton>
-        </ContactForm>
+        <Form ref={form} onSubmit={onSubmit}>
+          <label htmlFor="from_name">
+            Name
+            <input id="from_name" name="from_name" autoComplete="name" required />
+          </label>
+          <label htmlFor="from_email">
+            Email
+            <input id="from_email" name="from_email" type="email" autoComplete="email" required />
+          </label>
+          <label htmlFor="subject" className="wide">
+            Subject
+            <input id="subject" name="subject" required />
+          </label>
+          <label htmlFor="message" className="wide">
+            Message
+            <textarea id="message" name="message" required />
+          </label>
+          <div className="wide">
+            <Button type="submit" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Sending' : 'Send message'}
+            </Button>
+            <Status role="status">{MESSAGES[status]}</Status>
+          </div>
+        </Form>
+        <Details>
+          <TextLink href={`mailto:${Bio.email}`}>{Bio.email}</TextLink>
+          <TextLink href={`tel:${Bio.phone.replace(/[^\d+]/g, '')}`}>{Bio.phone}</TextLink>
+          <TextLink href={Bio.linkedin} target="_blank" rel="noreferrer">LinkedIn</TextLink>
+          <TextLink href={Bio.github} target="_blank" rel="noreferrer">GitHub</TextLink>
+          <span>Toronto, ON</span>
+        </Details>
       </Layout>
-
-      <Snackbar open={open} autoHideDuration={5000} onClose={() => setOpen(false)}>
-        <Alert severity="success" variant="filled">
-          Message sent successfully!
-        </Alert>
-      </Snackbar>
-    </Container>
+    </Section>
   );
 };
 

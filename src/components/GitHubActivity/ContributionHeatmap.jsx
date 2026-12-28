@@ -22,22 +22,16 @@ const Cell = styled.div`
   height: 11px;
   border-radius: 2px;
   background: ${({ $level }) =>
-    ['#1a1f2e', '#0e4429', '#006d32', '#26a641', '#90EE90'][$level] || '#1a1f2e'};
-  cursor: default;
-  transition: transform 0.15s ease;
-
-  &:hover {
-    transform: scale(1.2);
-  }
+    `rgba(var(--accent-rgb), ${[0.08, 0.3, 0.5, 0.75, 1][$level] || 0.08})`};
 `;
 
 const Legend = styled.div`
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 4px;
   margin-top: 12px;
-  font-size: 11px;
+  font-size: 13px;
   color: ${({ theme }) => theme.text_secondary};
 `;
 

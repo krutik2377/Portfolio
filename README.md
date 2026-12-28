@@ -1,70 +1,24 @@
-# Getting Started with Create React App
+# Krutik Gevariya's portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Live at https://krutik2377.github.io/Portfolio/
 
-## Available Scripts
+React and styled-components, built with Create React App and deployed to GitHub Pages on every push to `main`.
 
-In the project directory, you can run:
+## Worth a look
 
-### `npm start`
+- `src/components/PipelineHero/CodeRelief.js` draws the hero background in plain WebGL. It typesets the source of `usePipeline.js` into a texture, then a fragment shader casts a ray per pixel onto a tilted sheet and lights the letters from the cursor, with shadows and shallow focus. It only draws when something moves, stops off screen, and shows a still frame for people who prefer reduced motion.
+- `src/components/PipelineHero/usePipeline.js` runs the simulated agent pipeline: run it, break a test, approve the change or send it back.
+- `src/utils/vocClassifier.js` is the keyword classifier behind the demo, with tests beside it.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Run it
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```
+npm install
+npm start
+npm test
+npm run build
+```
 
-### `npm test`
+`npm start` and `npm run build` first copy the pipeline source for the hero, so the text on screen always matches the code.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+GitHub activity is read from `public/github-stats.json`. The deploy workflow refreshes it when the `GH_CONTRIBUTIONS_TOKEN` secret is set.

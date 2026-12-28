@@ -28,6 +28,8 @@ jobs:
         run: npm ci
 
       - name: Fetch GitHub contribution stats
+        # An expired token should not stop a deploy; the committed stats are used instead.
+        continue-on-error: true
         env:
           GH_CONTRIBUTIONS_TOKEN: ${{ secrets.GH_CONTRIBUTIONS_TOKEN }}
         run: node scripts/fetch-github-stats.mjs

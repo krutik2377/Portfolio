@@ -1,153 +1,40 @@
 import React from 'react';
-import styled, { keyframes } from 'styled-components';
-import { OpenInNew, AutoStories } from '@mui/icons-material';
+import styled from 'styled-components';
 import { publications } from '../../data/constants';
+import { Meta, Rows, Section, linkStyle } from '../shared/ui';
 
-const pulse = keyframes`
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
+const Title = styled.a`
+  ${linkStyle}
+  font-size: 18px;
+  line-height: 28px;
 `;
 
-const scroll = keyframes`
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-`;
-
-const Container = styled.section`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0 20px 32px;
-`;
-
-const NewsBar = styled.div`
-  width: 100%;
-  max-width: 1280px;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid rgba(144, 238, 144, 0.25);
-  background: ${({ theme }) => theme.card};
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-`;
-
-const NewsHeader = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 16px;
-  background: linear-gradient(90deg, rgba(144, 238, 144, 0.15), transparent);
-  border-bottom: 1px solid rgba(144, 238, 144, 0.15);
-`;
-
-const LiveBadge = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #111;
-  background: linear-gradient(135deg, #90ee90, #32cd32);
-  white-space: nowrap;
-
-  &::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #111;
-    animation: ${pulse} 1.5s ease infinite;
-  }
-`;
-
-const NewsLabel = styled.span`
-  font-size: 13px;
-  font-weight: 600;
+const Text = styled.p`
+  margin: 8px 0;
+  max-width: 64ch;
+  font-size: 15px;
+  line-height: 24px;
   color: ${({ theme }) => theme.text_secondary};
-  display: flex;
-  align-items: center;
-  gap: 6px;
 `;
 
-const TickerWrap = styled.div`
-  overflow: hidden;
-  padding: 14px 0;
-  mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent);
-`;
+const newestFirst = [...publications].sort((a, b) => b.date.localeCompare(a.date));
 
-const TickerTrack = styled.div`
-  display: flex;
-  width: max-content;
-  animation: ${scroll} 40s linear infinite;
-  gap: 48px;
-  padding: 0 24px;
-
-  &:hover {
-    animation-play-state: paused;
-  }
-`;
-
-const TickerItem = styled.a`
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  white-space: nowrap;
-  color: ${({ theme }) => theme.text_primary};
-  font-size: 14px;
-  font-weight: 500;
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: ${({ theme }) => theme.accent};
-  }
-`;
-
-const TickerDate = styled.span`
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 4px;
-  color: ${({ theme }) => theme.accent};
-  background: rgba(144, 238, 144, 0.12);
-  border: 1px solid rgba(144, 238, 144, 0.2);
-`;
-
-const Publications = () => {
-  const tickerItems = [...publications, ...publications];
-
-  return (
-    <Container id="publications">
-      <NewsBar>
-        <NewsHeader>
-          <LiveBadge>Latest</LiveBadge>
-          <NewsLabel>
-            <AutoStories sx={{ fontSize: 16 }} />
-            Publications & Technical Writing
-          </NewsLabel>
-        </NewsHeader>
-        <TickerWrap aria-label="Latest publications">
-          <TickerTrack>
-            {tickerItems.map((pub, i) => (
-              <TickerItem
-                key={`${pub.id}-${i}`}
-                href={pub.url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <TickerDate>{pub.date}</TickerDate>
-                {pub.title}
-                <OpenInNew sx={{ fontSize: 14, opacity: 0.6 }} />
-              </TickerItem>
-            ))}
-          </TickerTrack>
-        </TickerWrap>
-      </NewsBar>
-    </Container>
-  );
-};
+const Publications = () => (
+  <Section id="publications" title="Writing">
+    <Rows>
+      {newestFirst.map((item) => (
+        <li key={item.id}>
+          <Title href={item.url} target="_blank" rel="noreferrer">
+            {item.title}
+          </Title>
+          <Text>{item.desc}</Text>
+          <Meta>
+            {item.platform}, {item.date}
+          </Meta>
+        </li>
+      ))}
+    </Rows>
+  </Section>
+);
 
 export default Publications;

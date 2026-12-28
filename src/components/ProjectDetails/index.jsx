@@ -1,8 +1,8 @@
-import { CloseRounded, GitHub, LinkedIn, MenuBook } from '@mui/icons-material';
 import { Modal } from '@mui/material';
 import React from 'react';
-import { Link } from 'react-router-dom';
 import styled from 'styled-components';
+import { LuX } from 'react-icons/lu';
+import { Meta, QuietButton, TextLink } from '../shared/ui';
 
 const Container = styled.div`
   width: 100%;
@@ -10,7 +10,6 @@ const Container = styled.div`
   position: fixed;
   inset: 0;
   background-color: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(8px);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -20,23 +19,25 @@ const Container = styled.div`
 `;
 
 const Wrapper = styled.div`
-  max-width: 820px;
+  max-width: 720px;
   width: 100%;
-  border-radius: 20px;
+  border-radius: 16px;
   background-color: ${({ theme }) => theme.card};
   color: ${({ theme }) => theme.text_primary};
-  padding: 28px;
+  padding: 24px;
   position: relative;
-  border: 1px solid rgba(144, 238, 144, 0.2);
+  border: 1px solid var(--line);
 `;
 
 const CloseBtn = styled.button`
   position: absolute;
   top: 16px;
   right: 16px;
-  background: rgba(255, 255, 255, 0.06);
+  width: 44px;
+  height: 44px;
+  background: none;
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   color: ${({ theme }) => theme.text_primary};
   cursor: pointer;
   padding: 6px;
@@ -45,178 +46,98 @@ const CloseBtn = styled.button`
   justify-content: center;
 
   &:hover {
-    background: rgba(144, 238, 144, 0.15);
+    background: var(--line);
   }
 `;
 
 const Image = styled.img`
   width: 100%;
-  max-height: 360px;
+  max-height: 280px;
   object-fit: cover;
-  border-radius: 14px;
-  margin-bottom: 20px;
-`;
-
-const Title = styled.h2`
-  font-size: 26px;
-  font-weight: 700;
-  margin: 0 0 8px;
-`;
-
-const Date = styled.div`
-  font-size: 14px;
-  color: ${({ theme }) => theme.text_secondary};
-  margin-bottom: 16px;
-`;
-
-const Tags = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
-`;
-
-const Tag = styled.span`
-  font-size: 12px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  color: ${({ theme }) => theme.accent};
-  background: rgba(144, 238, 144, 0.1);
-  border: 1px solid rgba(144, 238, 144, 0.2);
-`;
-
-const Desc = styled.p`
-  font-size: 15px;
-  line-height: 1.7;
-  color: ${({ theme }) => theme.text_secondary};
-  margin: 0 0 24px;
-`;
-
-const Label = styled.h4`
-  font-size: 16px;
-  font-weight: 600;
-  margin: 0 0 12px;
-`;
-
-const Members = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  border-radius: 8px;
   margin-bottom: 24px;
 `;
 
-const Member = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 12px;
+const Title = styled.h2`
+  padding-right: 48px;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
 `;
 
-const MemberName = styled.span`
-  font-size: 14px;
-  flex: 1;
+const Text = styled.p`
+  margin: 16px 0;
+  max-width: 64ch;
+  font-size: 15px;
+  line-height: 24px;
+  color: ${({ theme }) => theme.text_secondary};
 `;
 
-const ButtonGroup = styled.div`
-  display: flex;
-  gap: 12px;
-`;
+const Team = styled.div`
+  margin: 24px 0;
+  font-size: 15px;
+  line-height: 24px;
 
-const Button = styled.a`
-  flex: 1;
-  text-align: center;
-  padding: 14px;
-  border-radius: 12px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  background: ${({ theme }) => theme.accent};
-  color: #111;
-
-  &:hover {
-    opacity: 0.9;
-    transform: translateY(-2px);
+  h3 {
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 500;
   }
-`;
 
-const CaseStudyButton = styled(Link)`
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  text-align: center;
-  padding: 14px;
-  border-radius: 12px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  border: 1.5px solid ${({ theme }) => theme.accent};
-  color: ${({ theme }) => theme.accent};
-  background: transparent;
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+  }
 
-  &:hover {
-    background: rgba(144, 238, 144, 0.1);
-    transform: translateY(-2px);
+  li span {
+    margin-right: auto;
   }
 `;
 
 const ProjectDetails = ({ openModal, setOpenModal }) => {
   const project = openModal?.project;
   if (!project) return null;
+  const close = () => setOpenModal({ state: false, project: null });
 
   return (
-    <Modal open onClose={() => setOpenModal({ state: false, project: null })}>
-      <Container onClick={() => setOpenModal({ state: false, project: null })}>
-        <Wrapper onClick={(e) => e.stopPropagation()}>
-          <CloseBtn
-            type="button"
-            aria-label="Close"
-            onClick={() => setOpenModal({ state: false, project: null })}
-          >
-            <CloseRounded />
+    <Modal open onClose={close}>
+      <Container onClick={close}>
+        <Wrapper
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-title"
+          onClick={(event) => event.stopPropagation()}
+        >
+          <CloseBtn type="button" aria-label="Close" onClick={close}>
+            <LuX />
           </CloseBtn>
-          <Image src={project.image} alt={project.title} />
-          <Title>{project.title}</Title>
-          <Date>{project.date}</Date>
-          <Tags>
-            {project.tags?.map((tag) => (
-              <Tag key={tag}>{tag}</Tag>
-            ))}
-          </Tags>
-          <Desc>{project.description}</Desc>
+          {project.image && <Image src={project.image} alt="" />}
+          <Title id="project-title">{project.title}</Title>
+          <Meta>{project.date}</Meta>
+          <Text>{project.description}</Text>
+          <Meta>{project.tags.join(', ')}</Meta>
           {project.member && (
-            <>
-              <Label>Team Members</Label>
-              <Members>
+            <Team>
+              <h3>Built with</h3>
+              <ul>
                 {project.member.map((member) => (
-                  <Member key={member.name}>
-                    <MemberName>{member.name}</MemberName>
-                    <a href={member.github} target="_blank" rel="noreferrer" aria-label={`${member.name} GitHub`}>
-                      <GitHub fontSize="small" />
-                    </a>
-                    <a href={member.linkedin} target="_blank" rel="noreferrer" aria-label={`${member.name} LinkedIn`}>
-                      <LinkedIn fontSize="small" />
-                    </a>
-                  </Member>
+                  <li key={member.name}>
+                    <span>{member.name}</span>
+                    <TextLink href={member.github} target="_blank" rel="noreferrer">GitHub</TextLink>
+                    <TextLink href={member.linkedin} target="_blank" rel="noreferrer">LinkedIn</TextLink>
+                  </li>
                 ))}
-              </Members>
-            </>
+              </ul>
+            </Team>
           )}
-          <ButtonGroup>
-            {project.caseStudySlug && (
-              <CaseStudyButton
-                to={`/case-study/${project.caseStudySlug}`}
-                onClick={() => setOpenModal({ state: false, project: null })}
-              >
-                <MenuBook fontSize="small" /> Case Study
-              </CaseStudyButton>
-            )}
-            {project.github && (
-              <Button href={project.github} target="_blank" rel="noreferrer">
-                View Source Code
-              </Button>
-            )}
-          </ButtonGroup>
+          {project.github && (
+            <QuietButton as="a" href={project.github} target="_blank" rel="noreferrer" style={{ marginTop: 24 }}>
+              View code
+            </QuietButton>
+          )}
         </Wrapper>
       </Container>
     </Modal>

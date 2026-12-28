@@ -1,119 +1,139 @@
-import React from 'react';
-import {
-  Nav,
-  NavIsland,
-  NavLink,
-  NavLogo,
-  NavPill,
-  GitHubButton,
-  ButtonContainer,
-  MobileIcon,
-  MobileMenu,
-  MobileLink,
-  MobileActions,
-  ThemeToggle,
-  LogoMark,
-  BrandText,
-  Span,
-  RoleHint,
-} from './NavbarStyledComponent';
-import { FaBars, FaGithub } from 'react-icons/fa';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import styled from 'styled-components';
+import { LuMenu, LuMoon, LuSun, LuX } from 'react-icons/lu';
 import { Bio, navSections } from '../../data/constants';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
-import { DarkMode, LightMode } from '@mui/icons-material';
+import { inkReveal } from '../../utils/inkReveal';
+
+const ids = navSections.map((section) => section.id);
+
+const Bar = styled.header`
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: ${({ theme }) => theme.bg};
+  border-bottom: 1px solid var(--line);
+`;
+
+const Inner = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  max-width: 1160px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 24px;
+`;
+
+const Name = styled(Link)`
+  margin-right: auto;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  color: ${({ theme }) => theme.text_primary};
+`;
+
+const Links = styled.nav`
+  display: flex;
+  gap: 20px;
+
+  a {
+    font-size: 14px;
+    line-height: 20px;
+    white-space: nowrap;
+    text-decoration: none;
+    color: ${({ theme }) => theme.text_secondary};
+    transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  a:hover,
+  a[aria-current='true'] {
+    color: ${({ theme }) => theme.text_primary};
+  }
+
+  @media (max-width: 1040px) {
+    display: ${({ $open }) => ($open ? 'flex' : 'none')};
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 24px 16px;
+    background: ${({ theme }) => theme.bg};
+    border-bottom: 1px solid var(--line);
+
+    a {
+      padding: 12px 0;
+      font-size: 16px;
+    }
+  }
+`;
+
+const IconButton = styled.button`
+  display: ${({ $menu }) => ($menu ? 'none' : 'inline-flex')};
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 -12px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: ${({ theme }) => theme.text_secondary};
+
+  &:hover {
+    color: ${({ theme }) => theme.text_primary};
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.5;
+  }
+
+  @media (max-width: 1040px) {
+    display: inline-flex;
+  }
+`;
 
 const Navbar = ({ darkMode, setDarkMode }) => {
-  const [isOpen, setIsOpen] = React.useState(false);
-  const [scrolled, setScrolled] = React.useState(false);
-  const activeSection = useScrollSpy(navSections.map((s) => s.id));
+  const [open, setOpen] = useState(false);
+  const active = useScrollSpy(ids);
 
-  React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  const closeMenu = () => setIsOpen(false);
+  const switchTheme = (event) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    const origin = { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+    inkReveal(origin, () => setDarkMode(!darkMode));
+  };
 
   return (
-    <Nav>
-      <NavIsland $scrolled={scrolled}>
-        <NavLogo to="/" onClick={closeMenu}>
-          <LogoMark>KG</LogoMark>
-          <BrandText>
-            <Span>Krutik</Span>
-            <RoleHint>AI Engineer</RoleHint>
-          </BrandText>
-        </NavLogo>
-
-        <NavPill aria-label="Main navigation">
+    <Bar>
+      <Inner>
+        <Name to="/" onClick={() => setOpen(false)}>{Bio.name}</Name>
+        <Links aria-label="Main navigation" $open={open}>
           {navSections.map(({ id, label }) => (
-            <NavLink
-              key={id}
-              href={`#${id}`}
-              $active={activeSection === id}
-            >
+            <a key={id} href={`#${id}`} aria-current={active === id} onClick={() => setOpen(false)}>
               {label}
-            </NavLink>
+            </a>
           ))}
-        </NavPill>
-
-        <ButtonContainer>
-          <ThemeToggle
-            onClick={() => setDarkMode(!darkMode)}
-            aria-label="Toggle theme"
-            type="button"
-          >
-            {darkMode ? <LightMode fontSize="small" /> : <DarkMode fontSize="small" />}
-          </ThemeToggle>
-          <GitHubButton href={Bio.github} target="_blank" rel="noreferrer">
-            <FaGithub size={14} />
-            GitHub
-          </GitHubButton>
-        </ButtonContainer>
-
-        <MobileIcon
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
+        </Links>
+        <IconButton type="button" aria-label="Toggle theme" onClick={switchTheme}>
+          {darkMode ? <LuSun /> : <LuMoon />}
+        </IconButton>
+        <IconButton
+          $menu
           type="button"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
         >
-          <FaBars />
-        </MobileIcon>
-
-        {isOpen && (
-          <MobileMenu>
-            {navSections.map(({ id, label }) => (
-              <MobileLink
-                key={id}
-                href={`#${id}`}
-                $active={activeSection === id}
-                onClick={closeMenu}
-              >
-                {label}
-              </MobileLink>
-            ))}
-            <MobileActions>
-              <ThemeToggle
-                onClick={() => setDarkMode(!darkMode)}
-                aria-label="Toggle theme"
-                type="button"
-              >
-                {darkMode ? <LightMode fontSize="small" /> : <DarkMode fontSize="small" />}
-              </ThemeToggle>
-              <GitHubButton
-                style={{ display: 'flex', flex: 1, justifyContent: 'center' }}
-                href={Bio.github}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <FaGithub size={14} />
-                GitHub
-              </GitHubButton>
-            </MobileActions>
-          </MobileMenu>
-        )}
-      </NavIsland>
-    </Nav>
+          {open ? <LuX /> : <LuMenu />}
+        </IconButton>
+      </Inner>
+    </Bar>
   );
 };
 

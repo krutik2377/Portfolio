@@ -22,3 +22,6 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Written by scripts/copy-hero-source.mjs before every start and build
+src/data/pipelineSource.txt

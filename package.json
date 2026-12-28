@@ -1,6 +1,6 @@
 {
   "homepage": ".",
-  "name": "react-demo",
+  "name": "krutik-gevariya-portfolio",
   "version": "0.1.0",
   "private": true,
   "dependencies": {
@@ -25,9 +25,11 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
+    "prestart": "node scripts/copy-hero-source.mjs",
     "start": "react-scripts start",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
+    "prebuild": "node scripts/copy-hero-source.mjs",
     "build": "react-scripts build",
     "fetch-github-stats": "node scripts/fetch-github-stats.mjs",
     "test": "react-scripts test",
