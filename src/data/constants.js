@@ -16,7 +16,7 @@ export const Bio = {
     description:
       "I'm based in Toronto and build LLM features and the platforms under them, from the design doc to the production release. Most recently I led a development team on J360x, a customer feedback platform used by 20+ organizations.",
     title: "Senior software developer and technical lead",
-    proof: "25% lower p95 latency, 18% lower LLM spend, 30% fewer failed releases",
+    proof: ["25% lower p95 latency", "18% lower LLM spend", "30% fewer failed releases"],
     availability: "Open to senior developer, technical lead and AI engineering roles.",
     github: "https://github.com/krutik2377",
     resume:
@@ -239,7 +239,7 @@ export const Bio = {
       id: 9,
       featured: true,
       title: "Movie ticket booking system",
-      date: "Feb 2023 - Apr 2023",
+      date: "Feb 2023 – Apr 2023",
       description:
         "A command-line booking system that keeps answering when one of its three servers fails. It compares the servers' responses to catch wrong ones, and uses multicast with total ordering to keep messages consistent. Clients connect through CORBA; the servers talk over UDP.",
       image:
@@ -272,7 +272,7 @@ export const Bio = {
     {
       id: 0,
       title: "E-commerce website",
-      date: "Apr 2023 - May 2023",
+      date: "Apr 2023 – May 2023",
       description:
         "An online store built on the MERN stack.",
       image:
@@ -284,7 +284,7 @@ export const Bio = {
     {
       id: 1,
       title: "Blogging application",
-      date: "Oct 2022 - Dec 2022",
+      date: "Oct 2022 – Dec 2022",
       description:
         "A blog backend in Spring Boot with JWT sign-in, Hibernate and MySQL, documented in Swagger and hosted on AWS.",
       image:
@@ -303,7 +303,7 @@ export const Bio = {
     {
       id: 2,
       title: "Covid-19 tracker",
-      date: "Sep 2022 - Dec 2022",
+      date: "Sep 2022 – Dec 2022",
       description:
         "A web app that reads JSON data, stores it in a local database and answers parameterized queries. The work also covered design patterns, refactoring, testing and an architecture document.",
       image:
@@ -323,7 +323,7 @@ export const Bio = {
       id: 3,
       archive: true,
       title: "Pig game",
-      date: "Aug 2023 - Sep 2023",
+      date: "Aug 2023 – Sep 2023",
       description:
         "A dice game in plain JavaScript, using DOM manipulation and events.",
       image:
@@ -335,7 +335,7 @@ export const Bio = {
     {
       id: 10,
       title: "Regex-based LCS finder",
-      date: "May 2023 - Jul 2023",
+      date: "May 2023 – Jul 2023",
       description:
         "Matches dictionary words against a regular expression, using a pattern matcher I wrote without a library, then finds the longest common subsequence of the first three matches in alphabetical order.",
       image:
@@ -361,7 +361,7 @@ export const Bio = {
       id: 5,
       featured: true,
       title: "Sentiment-based song recommendations",
-      date: "Jun 2021 - Jul 2021",
+      date: "Jun 2021 – Jul 2021",
       description:
         "Chats with you, works out the mood of the conversation with NLTK, and recommends songs to match.",
       image:
@@ -386,7 +386,7 @@ export const Bio = {
     {
       id: 7,
       title: "3D spatial index",
-      date: "Jan 2023 - April 2023",
+      date: "Jan 2023 – Apr 2023",
       description:
         "An index over 10 million points in 3D space. It answers two kinds of query: every point inside a given box, and the nearest neighbours of a given point.",
       image:
@@ -405,7 +405,7 @@ export const Bio = {
     {
       id: 8,
       title: "BankConc",
-      date: "May 2023 - Aug 2023",
+      date: "May 2023 – Aug 2023",
       description:
         "A banking application in Erlang, using concurrency and parallel programming.",
       image:
@@ -418,7 +418,7 @@ export const Bio = {
       id: 11,
       featured: true,
       title: "Fairness in facial image analysis",
-      date: "Sep 2023 - Dec 2023",
+      date: "Sep 2023 – Dec 2023",
       description:
         "A PyTorch CNN for facial image analysis, evaluated with k-fold validation and checked for bias by age, race and gender.",
       image:
@@ -445,13 +445,13 @@ export const Bio = {
     {
       id: 0,
       school: "Concordia University, Montreal, Canada",
-      date: "Sep 2022 - Apr 2024",
+      date: "Sep 2022 – Apr 2024",
       degree: "Master's in Applied Computer Science",
     },
     {
       id: 1,
       school: "A.D. Patel Institute of Technology, Gujarat, India",
-      date: "Jul 2018 - Jun 2022",
+      date: "Jul 2018 – Jun 2022",
       degree: "Bachelor's in Computer Engineering",
     },
   ];

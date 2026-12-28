@@ -144,7 +144,14 @@ const PipelineHero = () => {
         <h1>{Bio.name}</h1>
         <Role>{Bio.title}</Role>
         <p>{Bio.description}</p>
-        <Proof>{Bio.proof}</Proof>
+        <Proof>
+          {Bio.proof.map((result, i) => (
+            <React.Fragment key={result}>
+              {i > 0 && ', '}
+              <span>{result}</span>
+            </React.Fragment>
+          ))}
+        </Proof>
         <p>{Bio.availability}</p>
         <Actions>
           <Button as="a" href={Bio.resume} target="_blank" rel="noreferrer">View resume</Button>
@@ -240,7 +247,7 @@ const Hero = styled.section`
     padding-bottom: 56px;
 
     > canvas {
-      height: 300px;
+      height: 208px;
     }
   }
 `;
@@ -256,7 +263,7 @@ const Intro = styled.div`
 
   @media (max-width: 759px) {
     min-height: 0;
-    padding: 248px 24px 48px;
+    padding: 152px 24px 48px;
   }
 
   h1 {
@@ -273,6 +280,11 @@ const Intro = styled.div`
     font-size: 18px;
     line-height: 28px;
     color: ${({ theme }) => theme.text_secondary};
+
+    @media (max-width: 759px) {
+      font-size: 16px;
+      line-height: 24px;
+    }
   }
 
   p + p {
@@ -289,8 +301,11 @@ const Role = styled.p`
 `;
 const Proof = styled.p`
   && {
-    text-wrap: balance;
     color: ${({ theme }) => theme.text_primary};
+  }
+
+  span {
+    white-space: nowrap;
   }
 `;
 const Contacts = styled.div`
@@ -300,6 +315,10 @@ const Contacts = styled.div`
   min-height: 44px;
   padding-left: 8px;
   font-size: 15px;
+
+  @media (max-width: 480px) {
+    padding-left: 0;
+  }
 `;
 const Caption = styled.p`
   && {

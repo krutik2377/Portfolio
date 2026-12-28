@@ -41,18 +41,20 @@ const ProjectCards = ({ project, setOpenModal }) => (
       <h3>{project.title}</h3>
       <Text>{project.description}</Text>
       <Meta>{project.tags.join(', ')}</Meta>
-      <Links>
-        {project.github && (
-          <TextLink href={project.github} target="_blank" rel="noreferrer">
-            Code
-          </TextLink>
-        )}
-        {(project.member || project.image) && (
-          <TextButton type="button" onClick={() => setOpenModal({ state: true, project })}>
-            Details
-          </TextButton>
-        )}
-      </Links>
+      {(project.github || project.member || project.image) && (
+        <Links>
+          {project.github && (
+            <TextLink href={project.github} target="_blank" rel="noreferrer">
+              Code
+            </TextLink>
+          )}
+          {(project.member || project.image) && (
+            <TextButton type="button" onClick={() => setOpenModal({ state: true, project })}>
+              Details
+            </TextButton>
+          )}
+        </Links>
+      )}
     </div>
   </Row>
 );
