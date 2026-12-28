@@ -5,8 +5,7 @@
     <title>Krutik Gevariya | Portfolio</title>
     <script>
       // GitHub Pages serves this for unknown paths. The site uses hash routes, so move the path behind the #.
-      var parts = window.location.pathname.split('/');
-      window.location.replace('/' + parts[1] + '/#/' + parts.slice(2).join('/'));
+      window.location.replace('/#' + window.location.pathname);
     </script>
   </head>
   <body></body>
