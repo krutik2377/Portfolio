@@ -1,7 +1,7 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import styled from 'styled-components';
 import { classifyFeedback, SAMPLE_FEEDBACK } from '../../utils/vocClassifier';
-import { Button, QuietButton, TextButton } from '../shared/ui';
+import { QuietButton, TextButton } from '../shared/ui';
 
 const TextArea = styled.textarea`
   display: block;
@@ -68,8 +68,7 @@ const sentence = (word) => word.charAt(0).toUpperCase() + word.slice(1);
 
 const VoCClassifier = ({ onRunPipeline }) => {
   const [input, setInput] = useState(SAMPLE_FEEDBACK[0].text);
-  const [analyzed, setAnalyzed] = useState(true);
-  const result = useMemo(() => (analyzed ? classifyFeedback(input) : null), [input, analyzed]);
+  const result = input.trim() ? classifyFeedback(input) : null;
 
   return (
     <div>
@@ -77,25 +76,12 @@ const VoCClassifier = ({ onRunPipeline }) => {
       <TextArea
         id="feedback"
         value={input}
-        onChange={(event) => {
-          setInput(event.target.value);
-          setAnalyzed(false);
-        }}
+        onChange={(event) => setInput(event.target.value)}
       />
       <Line>
-        <Button type="button" onClick={() => setAnalyzed(true)} disabled={!input.trim()}>
-          Classify
-        </Button>
-        <span>Or try</span>
+        <span>Type your own, or try</span>
         {SAMPLE_FEEDBACK.map((sample) => (
-          <TextButton
-            key={sample.label}
-            type="button"
-            onClick={() => {
-              setInput(sample.text);
-              setAnalyzed(true);
-            }}
-          >
+          <TextButton key={sample.label} type="button" onClick={() => setInput(sample.text)}>
             {sample.label}
           </TextButton>
         ))}
@@ -105,9 +91,7 @@ const VoCClassifier = ({ onRunPipeline }) => {
         <>
           <Output>
             <dt>Sentiment</dt>
-            <dd>
-              {sentence(result.sentiment)}, from {result.matchCount} matched keywords
-            </dd>
+            <dd>{sentence(result.sentiment)}</dd>
             <dt>Themes</dt>
             <dd>{result.themes.join(', ')}</dd>
             {result.highlights.length > 0 && (

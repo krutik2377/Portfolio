@@ -289,6 +289,7 @@ const Role = styled.p`
 `;
 const Proof = styled.p`
   && {
+    text-wrap: balance;
     color: ${({ theme }) => theme.text_primary};
   }
 `;

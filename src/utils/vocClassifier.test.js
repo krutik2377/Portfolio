@@ -14,3 +14,7 @@ test('understands a simple negation', () => {
   expect(classifyFeedback('I am not happy').sentiment).toBe('negative');
   expect(classifyFeedback("This isn't very helpful").sentiment).toBe('negative');
 });
+
+test('lists each matched word once', () => {
+  expect(classifyFeedback('I was charged twice').highlights).toEqual(['charged']);
+});

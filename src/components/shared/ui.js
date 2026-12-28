@@ -65,6 +65,10 @@ const control = css`
   cursor: pointer;
   transition: background-color 150ms ${ease}, border-color 150ms ${ease}, opacity 150ms ${ease};
 
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
   &:disabled {
     opacity: 0.5;
     cursor: default;
