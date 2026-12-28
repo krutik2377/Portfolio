@@ -28,7 +28,7 @@ const AIPlayground = () => {
           Classifier
         </Tab>
         <Tab type="button" aria-pressed={tab === 'agents'} onClick={() => setTab('agents')}>
-          Agents behind it
+          Example agent flow
         </Tab>
       </Tabs>
       {tab === 'classifier' ? (

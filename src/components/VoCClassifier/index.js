@@ -105,7 +105,7 @@ const VoCClassifier = ({ onRunPipeline }) => {
           </Output>
           <Line>
             <QuietButton type="button" onClick={() => onRunPipeline(result)}>
-              Follow it through the agents
+              Follow it through the example flow
             </QuietButton>
           </Line>
         </>
