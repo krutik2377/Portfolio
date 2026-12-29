@@ -17,7 +17,7 @@ export const Bio = {
       "I'm based in Toronto and build LLM features and the platforms under them, from the design doc to the production release. Most recently I led a development team on J360x, a customer feedback platform used by 20+ organizations.",
     title: "Senior software developer and technical lead",
     proof: ["25% lower p95 latency", "18% lower LLM spend", "30% fewer failed releases"],
-    availability: "Open to senior developer, technical lead and AI engineering roles.",
+    availability: "Open to senior or intermediate roles in software development, full-stack or AI engineering.",
     github: "https://github.com/krutik2377",
     resume:
       "https://drive.google.com/file/d/1AZ_ENLqrowOL8ZUkgwCW4eaGXqMzccp4/view?usp=sharing",
