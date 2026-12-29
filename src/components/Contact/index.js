@@ -1,6 +1,5 @@
 import React, { useRef, useState } from 'react';
 import styled from 'styled-components';
-import emailjs from '@emailjs/browser';
 import { Bio } from '../../data/constants';
 import { sectionDescriptions } from '../../styles/tokens';
 import { Button, Section, TextLink } from '../shared/ui';
@@ -78,6 +77,10 @@ const Status = styled.p`
   color: ${({ theme }) => theme.text_primary};
 `;
 
+// Web3Forms keys are public: this one can only deliver messages to my inbox.
+const FORM_URL = 'https://api.web3forms.com/submit';
+const FORM_KEY = '6d6c3db1-5476-4091-b971-c84260b48bc0';
+
 const MESSAGES = {
   sent: 'Your message was sent',
   failed: `The message didn't send. Email me at ${Bio.email} instead.`,
@@ -87,29 +90,36 @@ const Contact = () => {
   const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
   const form = useRef();
 
-  const onSubmit = (event) => {
+  const onSubmit = async (event) => {
     event.preventDefault();
+    const fields = Object.fromEntries(new FormData(form.current));
     setStatus('sending');
-    emailjs
-      .sendForm('service_ssvo6c4', 'template_nb2lobe', form.current, 'eyIQzIvDSlKAgSPrg')
-      .then(() => {
-        form.current.reset();
-        setStatus('sent');
-      })
-      .catch(() => setStatus('failed'));
+    try {
+      const response = await fetch(FORM_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...fields, access_key: FORM_KEY, from_name: 'Portfolio contact form' }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message);
+      form.current.reset();
+      setStatus('sent');
+    } catch {
+      setStatus('failed');
+    }
   };
 
   return (
     <Section id="contact" title="Contact" note={sectionDescriptions.contact}>
       <Layout>
         <Form ref={form} onSubmit={onSubmit}>
-          <label htmlFor="from_name">
+          <label htmlFor="name">
             Name
-            <input id="from_name" name="from_name" autoComplete="name" required />
+            <input id="name" name="name" autoComplete="name" required />
           </label>
-          <label htmlFor="from_email">
+          <label htmlFor="email">
             Email
-            <input id="from_email" name="from_email" type="email" autoComplete="email" required />
+            <input id="email" name="email" type="email" autoComplete="email" required />
           </label>
           <label htmlFor="subject" className="wide">
             Subject
@@ -119,6 +129,8 @@ const Contact = () => {
             Message
             <textarea id="message" name="message" required />
           </label>
+          {/* Hidden from people. Web3Forms rejects the message if a bot ticks it. */}
+          <input type="checkbox" name="botcheck" tabIndex={-1} aria-hidden="true" style={{ display: 'none' }} />
           <div className="wide">
             <Button type="submit" disabled={status === 'sending'}>
               {status === 'sending' ? 'Sending' : 'Send message'}
