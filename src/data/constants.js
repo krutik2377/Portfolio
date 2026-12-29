@@ -183,28 +183,28 @@ export const Bio = {
       role: "Lead Software Developer",
       company: "DFSA Inc. / J360x — London, ON (Remote)",
       date: "Feb 2026 – Dec 2026",
-      desc: "• Led a development team through code reviews and wrote design docs that aligned product and QA, shipping Action Center, Findings Engine, Recommendations, and Personas to 20+ organizations. • Refactored backend routes into service layers and built Node.js/Python WebSocket pipelines for 9+ feedback sources, cutting p95 API latency by 25%. • Designed a multi-agent AI SDLC system that takes GitHub issues through development, QA, and evaluation, with verifier checks and human approval before PR review. • Migrated AI orchestration from CrewAI to Azure AI Foundry with embedding pipelines, privacy guardrails, and cost controls, cutting LLM spend by 18%. • Initiated GitHub Actions release gates, rollback automation, and a 31-spec Playwright E2E suite, reducing failed releases by 30%. • Set the release and security standards the team followed as 1 of 2 authorized production deployers, managing Azure infrastructure with Terraform and speeding up incident recovery by 20%.",
+      desc: "• Led a development team that shipped four product modules, including Action Center and Findings Engine, to 20+ organizations. • Refactored backend services and built real-time feedback pipelines for 9+ sources, cutting p95 API latency by 25%. • Designed a multi-agent AI SDLC system and moved AI orchestration to Azure AI Foundry, cutting LLM spend by 18%. • Added release gates, rollback automation, and E2E tests, reducing failed releases by 30% and speeding up incident recovery by 20%.",
     },
     {
       id: 1,
       role: "Software Developer",
       company: "DFSA Inc. / J360x — Montreal, QC (Remote)",
       date: "Aug 2024 – Jan 2026",
-      desc: "• Engineered 5 reusable platform components (mapping-rules engine, composite metrics, Redis job orchestration, SQLAlchemy models, multi-tenant schemas) for 6-hour ingestion cycles with 35% fewer job failures. • Developed Python semantic-classification pipelines with OpenAI and PostgreSQL to tag feedback automatically, saving 6 hours/week. • Proposed and shipped self-service tooling for AI routing, source mappings, and business rules after routine edits backed up engineering queues, moving 40% of them out. • Automated NPS and CSAT reporting pipelines feeding enterprise Voice-of-Customer dashboards, cutting reporting turnaround from 2 days to under 4 hours.",
+      desc: "• Built 5 reusable multi-tenant platform components, reducing ingestion job failures by 35%. • Automated feedback tagging with Python and OpenAI, saving 6 hours a week. • Shipped self-service tooling that moved 40% of routine edits out of engineering queues. • Cut NPS and CSAT reporting turnaround from 2 days to under 4 hours.",
     },
     {
       id: 2,
       role: "Software Developer",
       company: "Oxagile — Montreal, QC (Remote)",
       date: "May 2023 – Apr 2024",
-      desc: "• Delivered full-stack React, TypeScript, Spring Boot, and Node.js features backed by PostgreSQL and REST/SOAP integrations, sustaining 95% on-time sprint delivery. • Operated containerized Docker and Kubernetes workloads on Azure and AWS (EC2, S3), using automated checks and debugging to cut incident resolution time by 20%.",
+      desc: "• Delivered full-stack React, TypeScript, Spring Boot, and Node.js features with 95% on-time sprint delivery. • Ran Docker and Kubernetes workloads on Azure and AWS, cutting incident resolution time by 20%.",
     },
     {
       id: 3,
       role: "Software Developer Intern",
       company: "Oxagile — Montreal, QC (Remote)",
       date: "Jan 2023 – Apr 2023",
-      desc: "• Created responsive React UI modules and backend API handlers, resolving 15+ defects and speeding up routine UI delivery by 15%.",
+      desc: "• Built React UI modules and API handlers, resolving 15+ defects and speeding up routine UI delivery by 15%.",
     },
   ];
   
