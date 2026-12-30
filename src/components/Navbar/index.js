@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import { LuMenu, LuMoon, LuSun, LuX } from 'react-icons/lu';
 import { Bio, navSections } from '../../data/constants';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
+import { glass } from '../shared/ui';
 import { inkReveal } from '../../utils/inkReveal';
 
 const ids = navSections.map((section) => section.id);
@@ -12,7 +13,8 @@ const Bar = styled.header`
   position: sticky;
   top: 0;
   z-index: 100;
-  background: ${({ theme }) => theme.bg};
+  --glass-tint: var(--glass-bar);
+  ${glass}
   border-bottom: 1px solid var(--line);
 `;
 
@@ -37,11 +39,11 @@ const Name = styled(Link)`
 
 const Links = styled.nav`
   display: flex;
-  gap: 20px;
+  gap: 24px;
 
   a {
     font-size: 14px;
-    line-height: 20px;
+    line-height: 24px;
     white-space: nowrap;
     text-decoration: none;
     color: ${({ theme }) => theme.text_secondary};
@@ -53,7 +55,7 @@ const Links = styled.nav`
     color: ${({ theme }) => theme.text_primary};
   }
 
-  @media (max-width: 1040px) {
+  @media (max-width: 1100px) {
     display: ${({ $open }) => ($open ? 'flex' : 'none')};
     position: absolute;
     top: 64px;
@@ -66,7 +68,7 @@ const Links = styled.nav`
     border-bottom: 1px solid var(--line);
 
     a {
-      padding: 12px 0;
+      padding: 16px 0;
       font-size: 16px;
     }
   }
@@ -76,9 +78,9 @@ const IconButton = styled.button`
   display: ${({ $menu }) => ($menu ? 'none' : 'inline-flex')};
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin: 0 -12px;
+  width: 48px;
+  height: 48px;
+  margin: 0 -16px;
   border: 0;
   background: none;
   cursor: pointer;
@@ -89,12 +91,12 @@ const IconButton = styled.button`
   }
 
   svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     stroke-width: 1.5;
   }
 
-  @media (max-width: 1040px) {
+  @media (max-width: 1100px) {
     display: inline-flex;
   }
 `;

@@ -7,12 +7,12 @@ const Bar = styled.footer`
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px 32px;
+  gap: 16px 32px;
   max-width: 1112px;
   margin: 0 auto;
   padding: 32px 0 48px;
   border-top: 1px solid var(--line);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 24px;
   color: ${({ theme }) => theme.text_secondary};
 

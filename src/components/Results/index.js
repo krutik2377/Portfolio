@@ -5,16 +5,16 @@ import { Section, Tab, Tabs } from '../shared/ui';
 
 const Row = styled.div`
   display: grid;
-  grid-template-columns: 192px minmax(0, 1fr) 112px;
+  grid-template-columns: 192px minmax(0, 1fr) 160px;
   align-items: center;
   gap: 8px 24px;
   min-height: 56px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 24px;
   color: ${({ theme }) => theme.text_primary};
 
   strong {
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 500;
     text-align: right;
     font-variant-numeric: tabular-nums;
@@ -22,12 +22,12 @@ const Row = styled.div`
 
   @media (max-width: 640px) {
     grid-template-columns: minmax(0, 1fr) auto;
-    padding: 12px 0;
+    padding: 16px 0;
   }
 `;
 
 const Track = styled.div`
-  height: 12px;
+  height: 8px;
   border-radius: 4px;
   overflow: hidden;
   background: ${({ theme }) => theme.card_light};

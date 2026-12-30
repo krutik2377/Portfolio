@@ -40,7 +40,7 @@ const CloseBtn = styled.button`
   border-radius: 8px;
   color: ${({ theme }) => theme.text_primary};
   cursor: pointer;
-  padding: 6px;
+  padding: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -68,19 +68,19 @@ const Title = styled.h2`
 const Text = styled.p`
   margin: 16px 0;
   max-width: 64ch;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 24px;
   color: ${({ theme }) => theme.text_secondary};
 `;
 
 const Team = styled.div`
   margin: 24px 0;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 24px;
 
   h3 {
     margin-bottom: 8px;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 500;
   }
 

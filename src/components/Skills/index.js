@@ -7,7 +7,7 @@ const List = styled.dl`
   display: grid;
   grid-template-columns: 168px minmax(0, 1fr);
   gap: 16px 32px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 24px;
 
   dt {

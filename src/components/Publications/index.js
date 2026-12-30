@@ -5,14 +5,14 @@ import { Meta, Rows, Section, linkStyle } from '../shared/ui';
 
 const Title = styled.a`
   ${linkStyle}
-  font-size: 18px;
-  line-height: 28px;
+  font-size: 16px;
+  line-height: 24px;
 `;
 
 const Text = styled.p`
   margin: 8px 0;
   max-width: 64ch;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 24px;
   color: ${({ theme }) => theme.text_secondary};
 `;

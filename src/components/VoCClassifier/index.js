@@ -8,7 +8,7 @@ const TextArea = styled.textarea`
   width: 100%;
   min-height: 112px;
   margin-top: 8px;
-  padding: 12px;
+  padding: 16px;
   border: 1px solid var(--field);
   border-radius: 8px;
   background: transparent;
@@ -21,7 +21,7 @@ const TextArea = styled.textarea`
 
 const Label = styled.label`
   font-size: 14px;
-  line-height: 20px;
+  line-height: 24px;
   color: ${({ theme }) => theme.text_secondary};
 `;
 
@@ -29,20 +29,20 @@ const Line = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 20px;
+  gap: 8px 24px;
   margin-top: 16px;
-  font-size: 15px;
+  font-size: 16px;
   color: ${({ theme }) => theme.text_secondary};
 `;
 
 const Output = styled.dl`
   display: grid;
   grid-template-columns: 136px minmax(0, 1fr);
-  gap: 12px 24px;
+  gap: 8px 24px;
   margin-top: 32px;
   padding-top: 24px;
   border-top: 1px solid var(--line);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 24px;
 
   dt {
@@ -59,7 +59,7 @@ const Output = styled.dl`
     gap: 0;
 
     dd {
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
   }
 `;

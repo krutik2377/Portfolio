@@ -9,8 +9,8 @@ const MIN_YEAR_TOTAL = 10;
 
 const Lead = styled.p`
   margin-bottom: 24px;
-  font-size: 18px;
-  line-height: 28px;
+  font-size: 16px;
+  line-height: 24px;
   font-variant-numeric: tabular-nums;
   color: ${({ theme }) => theme.text_primary};
 `;
@@ -22,8 +22,8 @@ const Columns = styled.div`
   margin: 40px 0 24px;
 
   h3 {
-    margin-bottom: 12px;
-    font-size: 15px;
+    margin-bottom: 8px;
+    font-size: 16px;
     line-height: 24px;
     font-weight: 500;
     color: ${({ theme }) => theme.text_primary};
@@ -36,7 +36,7 @@ const Columns = styled.div`
 
 const Facts = styled.ul`
   list-style: none;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 24px;
   color: ${({ theme }) => theme.text_secondary};
 

@@ -8,13 +8,13 @@ const Wrap = styled.div`
 
 const Grid = styled.div`
   display: flex;
-  gap: 3px;
+  gap: 4px;
 `;
 
 const WeekCol = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 `;
 
 const Cell = styled.div`
@@ -30,8 +30,8 @@ const Legend = styled.div`
   align-items: center;
   justify-content: flex-start;
   gap: 4px;
-  margin-top: 12px;
-  font-size: 13px;
+  margin-top: 16px;
+  font-size: 14px;
   color: ${({ theme }) => theme.text_secondary};
 `;
 

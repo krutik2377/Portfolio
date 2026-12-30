@@ -21,6 +21,10 @@ import styled from "styled-components";
 
 const Body = styled.div`
   background-color: ${({ theme }) => theme.bg};
+  background-image:
+    radial-gradient(720px 560px at 88% 26%, var(--ambient), transparent),
+    radial-gradient(800px 640px at 8% 54%, var(--ambient), transparent),
+    radial-gradient(720px 560px at 90% 86%, var(--ambient), transparent);
   color: ${({ theme }) => theme.text_primary};
 `;
 
@@ -29,7 +33,7 @@ const SkipLink = styled.a`
   top: 8px;
   left: -999px;
   z-index: 200;
-  padding: 12px 20px;
+  padding: 16px 24px;
   background: ${({ theme }) => theme.text_primary};
   color: ${({ theme }) => theme.bg};
 
@@ -110,6 +114,11 @@ function App() {
     root.setProperty('--line', `rgba(${rgb(theme.text_primary)}, 0.12)`);
     root.setProperty('--line-strong', `rgba(${rgb(theme.text_primary)}, 0.28)`);
     root.setProperty('--field', `rgba(${rgb(theme.text_primary)}, 0.48)`);
+    root.setProperty('--glass', `rgba(${rgb(darkMode ? theme.raised : theme.bg)}, ${darkMode ? 0.4 : 0.72})`);
+    // The bar is less clear than the panel: white buttons scroll under its text.
+    root.setProperty('--glass-bar', `rgba(${rgb(darkMode ? theme.card : theme.bg)}, 0.84)`);
+    root.setProperty('--glass-edge', `rgba(${rgb(theme.text_primary)}, ${darkMode ? 0.08 : 0})`);
+    root.setProperty('--ambient', `rgba(${rgb(theme.text_primary)}, ${darkMode ? 0.07 : 0.04})`);
     root.setProperty('--on-accent', theme.onAccent);
     root.setProperty('--highlight', theme.highlight);
     root.colorScheme = darkMode ? 'dark' : 'light';

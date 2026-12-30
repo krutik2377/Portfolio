@@ -15,7 +15,7 @@ const Row = styled.article`
 `;
 
 const Role = styled.h3`
-  font-size: 18px;
+  font-size: 16px;
   line-height: 24px;
   font-weight: 500;
   color: ${({ theme }) => theme.text_primary};
@@ -25,7 +25,7 @@ const Bullets = styled.ul`
   margin: 16px 0;
   padding-left: 16px;
   max-width: 68ch;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 24px;
   color: ${({ theme }) => theme.text_secondary};
 

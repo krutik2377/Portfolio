@@ -21,13 +21,13 @@ const Steps = styled.ol`
 
   button {
     width: 100%;
-    min-height: 44px;
-    padding: 0 12px;
+    min-height: 48px;
+    padding: 0 16px;
     border: 0;
     border-radius: 8px;
     background: none;
     font: inherit;
-    font-size: 15px;
+    font-size: 16px;
     text-align: left;
     cursor: pointer;
     color: ${({ theme }) => theme.text_secondary};
@@ -46,13 +46,13 @@ const Steps = styled.ol`
 
 const Detail = styled.div`
   min-height: 280px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 24px;
   color: ${({ theme }) => theme.text_secondary};
 
   h3 {
     margin-bottom: 8px;
-    font-size: 18px;
+    font-size: 16px;
     line-height: 24px;
     font-weight: 500;
     color: ${({ theme }) => theme.text_primary};
@@ -60,12 +60,12 @@ const Detail = styled.div`
 
   p {
     max-width: 60ch;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
   }
 `;
 
 const Result = styled.p`
-  padding-top: 12px;
+  padding-top: 16px;
   border-top: 1px solid var(--line);
   color: ${({ theme }) => theme.text_primary};
 `;

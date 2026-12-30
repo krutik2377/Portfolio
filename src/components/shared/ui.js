@@ -3,6 +3,26 @@ import styled, { css } from 'styled-components';
 
 const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
+// Type is 14 / 16 / 24 plus the name in the hero. Spacing is in steps of 8, with 4 for tight pairs.
+
+// Only for surfaces that something passes behind: the nav bar and the pipeline panel.
+export const glass = css`
+  background: ${({ theme }) => theme.card};
+
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    background: var(--glass-tint, var(--glass));
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: inset 0 1px 0 var(--glass-edge);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    background: ${({ theme }) => theme.card};
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+`;
+
 const Outer = styled.section`
   max-width: 1160px;
   margin: 0 auto;
@@ -33,7 +53,7 @@ const Heading = styled.header`
   p {
     margin-top: 8px;
     max-width: 44ch;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 24px;
     color: ${({ theme }) => theme.text_secondary};
   }
@@ -55,15 +75,19 @@ const control = css`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0 20px;
+  min-height: 48px;
+  padding: 0 24px;
   border-radius: 8px;
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 150ms ${ease}, border-color 150ms ${ease}, opacity 150ms ${ease};
+
+  @media (max-width: 480px) {
+    padding: 0 16px;
+  }
 
   &:active:not(:disabled) {
     transform: translateY(1px);
@@ -120,7 +144,7 @@ export const TextButton = styled.button`
   border: 0;
   background: none;
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   cursor: pointer;
 `;
 
@@ -133,14 +157,14 @@ export const Tabs = styled.div`
 `;
 
 export const Tab = styled.button`
-  min-height: 44px;
+  min-height: 48px;
   margin-bottom: -1px;
   padding: 0;
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   cursor: pointer;
   color: ${({ theme }) => theme.text_secondary};
   transition: color 150ms ${ease};
@@ -176,7 +200,7 @@ export const Rows = styled.ul`
 
 export const Meta = styled.p`
   font-size: 14px;
-  line-height: 20px;
+  line-height: 24px;
   font-variant-numeric: tabular-nums;
   color: ${({ theme }) => theme.text_secondary};
 `;

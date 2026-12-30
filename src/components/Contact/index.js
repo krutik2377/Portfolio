@@ -17,13 +17,13 @@ const Layout = styled.div`
 const Form = styled.form`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 16px;
+  gap: 24px 16px;
 
   label {
     display: grid;
     gap: 8px;
     font-size: 14px;
-    line-height: 20px;
+    line-height: 24px;
     color: ${({ theme }) => theme.text_secondary};
   }
 
@@ -34,13 +34,14 @@ const Form = styled.form`
   input,
   textarea {
     width: 100%;
-    padding: 12px;
+    min-height: 48px;
+    padding: 8px 16px;
     border: 1px solid var(--field);
     border-radius: 8px;
     background: transparent;
     font: inherit;
     font-size: 16px;
-    line-height: 20px;
+    line-height: 24px;
     color: ${({ theme }) => theme.text_primary};
   }
 
@@ -57,9 +58,9 @@ const Form = styled.form`
 const Details = styled.address`
   display: grid;
   align-content: start;
-  gap: 12px;
+  gap: 16px;
   font-style: normal;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 24px;
   color: ${({ theme }) => theme.text_secondary};
 
@@ -70,9 +71,9 @@ const Details = styled.address`
 `;
 
 const Status = styled.p`
-  margin-top: 12px;
+  margin-top: 16px;
   min-height: 24px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 24px;
   color: ${({ theme }) => theme.text_primary};
 `;

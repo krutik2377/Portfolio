@@ -12,7 +12,7 @@ const Row = styled.article`
   }
 
   h3 {
-    font-size: 18px;
+    font-size: 16px;
     line-height: 24px;
     font-weight: 500;
     color: ${({ theme }) => theme.text_primary};
@@ -22,16 +22,16 @@ const Row = styled.article`
 const Text = styled.p`
   margin: 8px 0;
   max-width: 64ch;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 24px;
   color: ${({ theme }) => theme.text_secondary};
 `;
 
 const Links = styled.div`
   display: flex;
-  gap: 20px;
+  gap: 24px;
   margin-top: 16px;
-  font-size: 15px;
+  font-size: 16px;
 `;
 
 const ProjectCards = ({ project, setOpenModal }) => (

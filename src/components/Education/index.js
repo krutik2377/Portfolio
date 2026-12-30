@@ -13,7 +13,7 @@ const Row = styled.article`
   }
 
   h3 {
-    font-size: 18px;
+    font-size: 16px;
     line-height: 24px;
     font-weight: 500;
     color: ${({ theme }) => theme.text_primary};

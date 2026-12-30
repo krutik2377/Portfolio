@@ -1,13 +1,13 @@
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { Bio, pipelineStages } from '../../data/constants';
-import { Button, QuietButton, TextLink } from '../shared/ui';
+import { Button, QuietButton, TextLink, glass } from '../shared/ui';
 import CodeRelief from './CodeRelief';
 import DotField from './DotField';
 import { EDGES, NODE, usePipeline } from './usePipeline';
 
 const NODE_W = 132;
-const NODE_H = 68;
+const NODE_H = 72;
 const WIDE = [[0.09, 0.26], [0.26, 0.72], [0.43, 0.26], [0.6, 0.72], [0.77, 0.26], [0.92, 0.72]];
 const TALL = [[0.25, 0.08], [0.75, 0.24], [0.25, 0.41], [0.75, 0.58], [0.25, 0.75], [0.75, 0.92]];
 const ARROWS = {
@@ -240,7 +240,7 @@ const Hero = styled.section`
   padding-bottom: 80px;
 
   > canvas {
-    height: 680px;
+    height: 840px;
   }
 
   @media (max-width: 759px) {
@@ -263,11 +263,11 @@ const Intro = styled.div`
 
   @media (max-width: 759px) {
     min-height: 0;
-    padding: 152px 24px 48px;
+    padding: 144px 24px 48px;
   }
 
   h1 {
-    margin-bottom: 12px;
+    margin-bottom: 16px;
     font-size: clamp(40px, 5.6vw, 64px);
     line-height: 1.05;
     font-weight: 500;
@@ -277,24 +277,19 @@ const Intro = styled.div`
 
   p {
     max-width: 34rem;
-    font-size: 18px;
-    line-height: 28px;
+    font-size: 16px;
+    line-height: 24px;
     color: ${({ theme }) => theme.text_secondary};
-
-    @media (max-width: 759px) {
-      font-size: 16px;
-      line-height: 24px;
-    }
   }
 
   p + p {
-    margin-top: 12px;
+    margin-top: 16px;
   }
 `;
 const Role = styled.p`
   && {
-    margin-bottom: 20px;
-    font-size: 22px;
+    margin-bottom: 16px;
+    font-size: 24px;
     line-height: 32px;
     color: ${({ theme }) => theme.text_primary};
   }
@@ -311,10 +306,10 @@ const Proof = styled.p`
 const Contacts = styled.div`
   display: flex;
   align-items: center;
-  gap: 20px;
-  min-height: 44px;
+  gap: 24px;
+  min-height: 48px;
   padding-left: 8px;
-  font-size: 15px;
+  font-size: 16px;
 
   @media (max-width: 480px) {
     padding-left: 0;
@@ -324,7 +319,7 @@ const Caption = styled.p`
   && {
     margin-top: 32px;
     font-size: 14px;
-    line-height: 20px;
+    line-height: 24px;
   }
 
   @media (hover: none) {
@@ -334,7 +329,7 @@ const Caption = styled.p`
 const Actions = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 16px;
   margin-top: 24px;
 `;
 const Approve = styled(Button)`
@@ -349,7 +344,7 @@ const Panel = styled.div`
   border: 1px solid var(--line);
   border-radius: 16px;
   overflow: hidden;
-  background: ${({ theme }) => theme.card};
+  ${glass}
 
   @media (max-width: 1160px) {
     margin: 0 24px;
@@ -364,15 +359,15 @@ const Bar = styled.div`
   padding: 24px;
 
   h2 {
-    font-size: 18px;
-    line-height: 24px;
+    font-size: 24px;
+    line-height: 32px;
     font-weight: 500;
     color: ${({ theme }) => theme.text_primary};
   }
 
   p {
     margin-top: 4px;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 24px;
     color: ${({ theme }) => theme.text_secondary};
   }
@@ -422,7 +417,7 @@ const Node = styled.button`
   width: ${NODE_W}px;
   min-height: ${NODE_H}px;
   margin: -${NODE_H / 2}px 0 0 -${NODE_W / 2}px;
-  padding: 12px;
+  padding: 8px;
   text-align: left;
   font: inherit;
   border: 1px solid ${nodeBorder};
@@ -441,14 +436,14 @@ const Node = styled.button`
 
   b {
     display: block;
-    font-size: 15px;
-    line-height: 20px;
+    font-size: 16px;
+    line-height: 24px;
     font-weight: 500;
   }
 
   span {
-    font-size: 13px;
-    line-height: 20px;
+    font-size: 14px;
+    line-height: 24px;
     color: ${({ theme, $state, $human }) => {
       if ($state === 'fail') return theme.negative;
       if ($human && $state === 'waiting') return 'var(--highlight)';
@@ -464,7 +459,7 @@ const Detail = styled.div`
   padding: 24px;
 
   h3 {
-    font-size: 18px;
+    font-size: 16px;
     line-height: 24px;
     font-weight: 500;
     color: ${({ theme }) => theme.text_primary};
@@ -473,7 +468,7 @@ const Detail = styled.div`
   p {
     margin-top: 8px;
     max-width: 64ch;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 24px;
     color: ${({ theme }) => theme.text_secondary};
   }
@@ -491,8 +486,8 @@ const Detail = styled.div`
 const Figure = styled.div`
   strong {
     display: block;
-    font-size: 40px;
-    line-height: 48px;
+    font-size: 24px;
+    line-height: 32px;
     font-weight: 500;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
@@ -501,7 +496,7 @@ const Figure = styled.div`
 
   span {
     font-size: 14px;
-    line-height: 20px;
+    line-height: 24px;
     color: ${({ theme }) => theme.text_secondary};
   }
 `;
