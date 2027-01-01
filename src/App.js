@@ -2,6 +2,7 @@ import { ThemeProvider } from "styled-components";
 import { useState, useEffect } from "react";
 import { darkTheme, lightTheme } from './utils/Themes.js';
 import Navbar from "./components/Navbar";
+import { curtain } from './utils/curtain';
 import './App.css';
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import PipelineHero from "./components/PipelineHero";
@@ -87,14 +88,18 @@ function App() {
       const href = link?.getAttribute('href');
       if (!href || href.startsWith('#/')) return;
       event.preventDefault();
+      const label = link.dataset.curtain;
       const go = () => {
         const target = document.getElementById(href.slice(1));
         if (!target) return;
-        target.scrollIntoView();
+        target.scrollIntoView(label ? { behavior: 'instant' } : undefined);
         target.tabIndex = -1;
         target.focus({ preventScroll: true });
       };
-      if (document.getElementById(href.slice(1))) go();
+      const target = document.getElementById(href.slice(1));
+      const isHere = target && Math.abs(target.getBoundingClientRect().top - 64) < 8;
+      if (target && label && !isHere) curtain(label, go);
+      else if (target) go();
       else {
         window.location.hash = '#/';
         setTimeout(go, 100);
@@ -109,6 +114,8 @@ function App() {
     document.documentElement.style.backgroundColor = theme.bg;
     const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ');
     const root = document.documentElement.style;
+    root.setProperty('--ink', theme.text_primary);
+    root.setProperty('--page', theme.bg);
     root.setProperty('--accent', theme.accent);
     root.setProperty('--accent-rgb', rgb(theme.accent));
     root.setProperty('--line', `rgba(${rgb(theme.text_primary)}, 0.12)`);

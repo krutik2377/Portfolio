@@ -117,7 +117,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
         <Name to="/" onClick={() => setOpen(false)}>{Bio.name}</Name>
         <Links aria-label="Main navigation" $open={open}>
           {navSections.map(({ id, label }) => (
-            <a key={id} href={`#${id}`} aria-current={active === id} onClick={() => setOpen(false)}>
+            <a key={id} href={`#${id}`} data-curtain={label} aria-current={active === id} onClick={() => setOpen(false)}>
               {label}
             </a>
           ))}
