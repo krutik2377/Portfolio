@@ -93,3 +93,74 @@ dd {
   letter-spacing: -0.03em;
   color: var(--page);
 }
+
+/* Sections arrive with the scroll: from below on the way down, from above on the way up. Position in the
+   window drives every step, so nothing can be left hidden. Browsers without view timelines show the page as is. */
+.arrive::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 96px;
+  border-top: 1px solid var(--line);
+  pointer-events: none;
+}
+
+@keyframes arrive-edge {
+  from {
+    border-top-color: var(--field);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+}
+
+@keyframes arrive-heading {
+  from {
+    opacity: 0;
+    transform: translateY(96px) scale(1.4);
+  }
+}
+
+@keyframes arrive-item {
+  from {
+    opacity: 0;
+    transform: translateY(96px);
+  }
+}
+
+@keyframes leave-up {
+  to {
+    opacity: 0;
+    transform: translateY(-32px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0px entry 1px) {
+    /* Longhands only: the build sorts properties, and a sorted `animation` shorthand would reset the timeline. */
+    .arrive::before {
+      animation-name: arrive-edge;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 440px;
+    }
+
+    .arrive-heading,
+    .arrive-content > :not(ul),
+    .arrive-content > ul > li {
+      transform-origin: 0 0;
+      animation-name: arrive-item, leave-up;
+      animation-timing-function: linear;
+      animation-fill-mode: both, forwards;
+      animation-timeline: view(64px 0px), view(64px 0px);
+      animation-range: entry 0px entry 280px, exit calc(100% - 64px) exit 100%;
+    }
+
+    @media (min-width: 861px) {
+      .arrive-heading {
+        animation-name: arrive-heading, leave-up;
+      }
+    }
+  }
+}

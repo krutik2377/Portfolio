@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import { curtain } from './utils/curtain';
 import './App.css';
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import CursorLight from "./components/CursorLight";
 import PipelineHero from "./components/PipelineHero";
 import Results from "./components/Results";
 import Skills from "./components/Skills";
@@ -21,6 +22,7 @@ import GitHubActivity from "./components/GitHubActivity";
 import styled from "styled-components";
 
 const Body = styled.div`
+  isolation: isolate;
   background-color: ${({ theme }) => theme.bg};
   background-image:
     radial-gradient(720px 560px at 88% 26%, var(--ambient), transparent),
@@ -46,6 +48,7 @@ const SkipLink = styled.a`
 function HomePage({ darkMode, setDarkMode, openModal, setOpenModal }) {
   return (
     <Body>
+      <CursorLight />
       <SkipLink href="#content">Skip to content</SkipLink>
       <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
       <main id="content">
@@ -126,6 +129,7 @@ function App() {
     root.setProperty('--glass-bar', `rgba(${rgb(darkMode ? theme.card : theme.bg)}, 0.84)`);
     root.setProperty('--glass-edge', `rgba(${rgb(theme.text_primary)}, ${darkMode ? 0.08 : 0})`);
     root.setProperty('--ambient', `rgba(${rgb(theme.text_primary)}, ${darkMode ? 0.07 : 0.04})`);
+    root.setProperty('--cursor-light', `rgba(${rgb(theme.text_primary)}, ${darkMode ? 0.1 : 0.06})`);
     root.setProperty('--on-accent', theme.onAccent);
     root.setProperty('--highlight', theme.highlight);
     root.colorScheme = darkMode ? 'dark' : 'light';

@@ -33,8 +33,8 @@ const Grid = styled.div`
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
   gap: 24px 64px;
+  position: relative;
   padding: 80px 0;
-  border-top: 1px solid var(--line);
 
   @media (max-width: 860px) {
     grid-template-columns: minmax(0, 1fr);
@@ -61,12 +61,12 @@ const Heading = styled.header`
 
 export const Section = ({ id, title, note, children }) => (
   <Outer id={id}>
-    <Grid>
-      <Heading>
+    <Grid className="arrive">
+      <Heading className="arrive-heading">
         <h2>{title}</h2>
         {note && <p>{note}</p>}
       </Heading>
-      <div>{children}</div>
+      <div className="arrive-content">{children}</div>
     </Grid>
   </Outer>
 );
