@@ -24,6 +24,7 @@ export const usePipeline = (movePacket) => {
   const [message, setMessage] = useState('');
   const [waiting, setWaiting] = useState(false);
   const runId = useRef(0);
+  const follow = useRef(true); // Off once a visitor picks a step, so a run doesn't pull them away from it.
 
   useEffect(
     () => () => {
@@ -39,6 +40,13 @@ export const usePipeline = (movePacket) => {
     setSelected(i);
     setMessage('');
   }, []);
+  const pick = useCallback(
+    (i) => {
+      follow.current = false;
+      select(i);
+    },
+    [select]
+  );
 
   const start = async ({ breakTest = false, revise = false } = {}) => {
     runId.current += 1;
@@ -48,7 +56,7 @@ export const usePipeline = (movePacket) => {
 
     const work = async (i, busy, done) => {
       if (!live()) return;
-      select(i);
+      if (follow.current) select(i);
       mark(i, 'busy', busy);
       await pause(950);
       if (live()) mark(i, 'done', done);
@@ -59,6 +67,7 @@ export const usePipeline = (movePacket) => {
       await movePacket(edge, live);
     };
 
+    follow.current = true;
     setWaiting(false);
     if (!revise) {
       setNodes(idle());
@@ -120,5 +129,5 @@ export const usePipeline = (movePacket) => {
     if (live()) start({ revise: true });
   };
 
-  return { nodes, lit, selected, message, waiting, select, start, approve, sendBack };
+  return { nodes, lit, selected, message, waiting, pick, start, approve, sendBack };
 };

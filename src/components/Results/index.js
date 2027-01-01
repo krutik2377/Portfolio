@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import styled from 'styled-components';
 import { results } from '../../data/constants';
+import { useOnArrival } from '../../hooks/useOnArrival';
 import { Section, Tab, Tabs } from '../shared/ui';
 
 const Row = styled.div`
@@ -36,7 +37,7 @@ const Track = styled.div`
     height: 100%;
     background: var(--accent);
     transform-origin: left;
-    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   @media (max-width: 640px) {
@@ -52,6 +53,15 @@ const show = (row, after) => {
 
 const Results = () => {
   const [after, setAfter] = useState(true);
+  // The bars start at the baseline and drop to the result when they come into view. The figures always show.
+  const [arrived, setArrived] = useState(false);
+  const rows = useRef(null);
+  const arrive = () => setArrived(true);
+  const choose = (value) => {
+    setAfter(value);
+    arrive();
+  };
+  useOnArrival(rows, arrive, { amount: 0.5, stay: 150, onSkip: arrive });
 
   return (
     <Section
@@ -59,21 +69,23 @@ const Results = () => {
       title="What changed at DFSA / J360x"
     >
       <Tabs>
-        <Tab type="button" aria-pressed={!after} onClick={() => setAfter(false)}>Before</Tab>
-        <Tab type="button" aria-pressed={after} onClick={() => setAfter(true)}>After</Tab>
+        <Tab type="button" aria-pressed={!after} onClick={() => choose(false)}>Before</Tab>
+        <Tab type="button" aria-pressed={after} onClick={() => choose(true)}>After</Tab>
       </Tabs>
-      {results.map((row) => {
-        const value = after ? row.after : row.before;
-        return (
-          <Row key={row.label}>
-            <span>{row.label}</span>
-            <Track>
-              <div style={{ transform: `scaleX(${value / row.before})` }} />
-            </Track>
-            <strong>{show(row, after)}</strong>
-          </Row>
-        );
-      })}
+      <div ref={rows}>
+        {results.map((row, i) => {
+          const value = after && arrived ? row.after : row.before;
+          return (
+            <Row key={row.label}>
+              <span>{row.label}</span>
+              <Track>
+                <div style={{ transform: `scaleX(${value / row.before})`, transitionDelay: `${i * 80}ms` }} />
+              </Track>
+              <strong>{show(row, after)}</strong>
+            </Row>
+          );
+        })}
+      </div>
     </Section>
   );
 };

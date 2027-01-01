@@ -2,6 +2,7 @@ import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { Bio, pipelineStages } from '../../data/constants';
 import { Button, QuietButton, TextLink, glass } from '../shared/ui';
+import { useOnArrival } from '../../hooks/useOnArrival';
 import CodeRelief from './CodeRelief';
 import DotField from './DotField';
 import { EDGES, NODE, usePipeline } from './usePipeline';
@@ -89,9 +90,16 @@ const PipelineHero = () => {
     });
   }, []);
 
-  const { nodes, lit, selected, message, waiting, select, start, approve, sendBack } =
+  const { nodes, lit, selected, message, waiting, pick, start, approve, sendBack } =
     usePipeline(movePacket);
   const stage = pipelineStages[selected];
+
+  // The pipeline shows itself once, unless the visitor got to it first. Screen readers stay quiet until someone uses it.
+  const [touched, setTouched] = useState(false);
+  const touch = () => setTouched(true);
+  useOnArrival(stageRef, () => {
+    if (!touched) start();
+  });
 
   const onApprove = () => {
     const [x, y] = points[NODE.HUMAN];
@@ -125,7 +133,7 @@ const PipelineHero = () => {
   const onNodeClick = (i) => {
     const wasDrag = drag.current?.moved;
     drag.current = null;
-    if (!wasDrag) select(i);
+    if (!wasDrag) pick(i);
   };
   const onKeyDown = (event, i) => {
     const nudge = ARROWS[event.key];
@@ -165,7 +173,7 @@ const PipelineHero = () => {
         <Caption>Behind this: the code that runs the pipeline below, lit by your cursor. Click it for a ripple</Caption>
       </Intro>
 
-      <Panel data-panel>
+      <Panel data-panel onPointerDownCapture={touch} onKeyDownCapture={touch}>
         <Bar>
           <div>
             <h2>How a change gets approved</h2>
@@ -216,7 +224,7 @@ const PipelineHero = () => {
 
         <Detail>
           <div>
-            <h3 ref={titleRef} tabIndex={-1} aria-live="polite">{message || stage.title}</h3>
+            <h3 ref={titleRef} tabIndex={-1} aria-live={touched ? 'polite' : 'off'}>{message || stage.title}</h3>
             <p>{stage.text}</p>
             {waiting && (
               <Actions>
@@ -455,7 +463,7 @@ const Detail = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1fr) 200px;
   gap: 16px 48px;
-  min-height: 176px;
+  min-height: 192px;
   padding: 24px;
 
   h3 {
@@ -479,7 +487,7 @@ const Detail = styled.div`
 
   @media (max-width: 640px) {
     grid-template-columns: minmax(0, 1fr);
-    min-height: 296px;
+    min-height: 320px;
     align-content: start;
   }
 `;
